@@ -66,7 +66,7 @@ A download is an ordinary dataset in your Data Catalog, with a preview, a schema
 
 In an OpenStreetMap download, every tag a feature has is a column, and the tags that hold numbers are numbers: lengths such as `height` in meters, speeds such as `maxspeed` in km/h, and counts such as `building:levels` and `lanes` as plain numbers. A value in another unit, such as `40 ft` or `30 mph`, is converted, and a value that is not one number, such as `maxspeed=none`, is empty. The OpenStreetMap layers of an [Autark node](/visualization/#autark-maps) hold the same numbers.
 
-The Dataset Finder agent can also search the portals for you and propose a download, which only happens once you apply it. See [AI agents](/ai-agents/).
+The Dataset Finder agent also searches the portals for you. On its card of sources for a loading node, **Use this source** on a row with **Download** downloads the dataset and adds it to the dataflow at once; a download the agent proposes in its chat happens only once you apply it. See [AI agents](/ai-agents/#a-node-s-source).
 
 ## Set an API key
 
