@@ -25,6 +25,7 @@ Node 22 (`.nvmrc`). Run `npm run build && npm run check` before pushing: `deploy
 | `site/.vitepress/theme/` | the theme (see [Theme](#theme)) |
 | `scripts/check/` | the checks behind `npm run check` |
 | `scripts/media/` | tooling for brand assets, clips and stills |
+| `scripts/evaluation/` | the data of the Agentic evaluation page (see [The Agentic evaluation page](#the-agentic-evaluation-page)) |
 
 ## Adding or changing a page
 
@@ -96,6 +97,17 @@ Budgets, enforced by `scripts/check/media.mjs`: images at most 500 KB, clips at 
 - `check/dist.mjs`: every internal link, image and video in the built site resolves, and the sitemap lists only pages. With `--release` it also fails while any `MediaTodo` is left, and with `--live <url>` it checks a deployed copy instead.
 - `check/media.mjs`: the budgets above.
 - `check/github.mjs`: every link into the curio repo names a file that exists on `main`, and every `#anchor` matches one of its headings. `links.yml` runs it weekly, because those docs change without this repo knowing.
+
+## The Agentic evaluation page
+
+`site/agentic-evaluation.md` shows one run of curio's Skill evaluations workflow, a run of every skill on `main`, from `site/.vitepress/theme/data/agentic-evaluation.json` through `theme/components/AgenticEvaluation.vue`. The page imports the component itself, so no other page loads the data. To show a newer run:
+
+```sh
+gh run download <run> -R urban-toolkit/curio -n skill-evals-summary -D <summary-dir>
+node scripts/evaluation/agentic-evaluation.mjs <summary-dir> --curio <curio checkout> --run <run>
+```
+
+The curio checkout needs the commit the run measured. The script reads each skill's description, test cases and trigger queries at that commit, links them there, and fails when a linked file is not in it.
 
 ## Deploy
 
