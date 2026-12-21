@@ -34,7 +34,7 @@ The rail on the left of the canvas holds the built-in nodes, in three groups:
 
 A node can take several inputs: each connection gets its own input circle, and the code reads each input by its name, `input_0`, `input_1` and so on, or through a chip (see [Connecting nodes](/dataflows/#connecting-nodes)).
 
-A selection in one chart or map highlights the matching rows in the views linked to it, and node code can read it (see [Linked views](/interactions/)). More nodes come as packages from the [Node Catalog](/node-catalog/), and you can [write your own](/authoring-nodes/). AI agents attach to a node, a connection or the whole dataflow to help you write code, debug and plan (see [AI agents](/ai-agents/)).
+A selection in one chart or map highlights the matching rows in the views linked to it, and node code can read it (see [Linked views](/interactions/)). More nodes come as packages from the [Node Catalog](/node-catalog/), and you can [write your own](/authoring-nodes/). AI agents attach to a node, a connection or the whole dataflow to help you write code, debug, plan, and look at and judge what the dataflow made (see [AI agents](/ai-agents/)).
 
 <LoopVideo src="/media/visualization/linked-charts.mp4" poster="/media/visualization/linked-charts.webp" label="An example dataflow on Chicago speed-camera violations runs with Run all nodes, and one aggregation feeds both a bar chart and a line chart." :w="1280" :h="768" />
 

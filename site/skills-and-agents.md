@@ -39,6 +39,7 @@ The frontmatter holds the format's fields:
 - `description`: when to use the skill, in 1 to 1,024 characters. An agent reads the description before it loads the skill, so start it with "Use this skill when" and name the task in the words a user uses for it.
 - `license`, `compatibility` (at most 500 characters) and `metadata`, which are optional. `metadata` holds strings by string keys, such as `author`, and a `version` quoted so YAML reads it as a string.
 - `curio-asks`, in `metadata`, names words of a chat message that hand the skill to that chat, a comma between each, as in `curio-asks: street trees, tree census`. A message that holds one, as a whole word in any case, gets the skill with no `skill.read`, and the conversation keeps it.
+- `curio-categories`, in `metadata`, names the categories of agents the skill is for, a space between each, as Curio's `vega-lite-views` names `view evaluate`. A run of an agent of another category is never handed it, though that agent's chat lists it when the agent holds it. Without it, the skill is for every agent.
 
 A value that holds `: ` or ` #` goes in quotes, as street-trees' description does.
 
@@ -69,9 +70,9 @@ An agent is a folder named `<agentId>@<major>`, the major of its version, holdin
 }
 ```
 
-- `name`, `purpose` and `category` are what the Agent Catalog shows. The category says what the agent acts on: `node`, `canvas` for the whole dataflow, `data`, `package` or `evaluate`.
+- `name`, `purpose` and `category` are what the Agent Catalog shows. The category says what the agent acts on: `node`, `canvas` for the whole dataflow, `view` for what the dataflow made, `data`, `package` or `evaluate`.
 - `prompts`: `system` names the preamble, here `curio:default_preamble.md`, the one Curio's own agents read, which holds the core skills and takes no file. `instruction` is the agent's instruction, its goal: Tree Counter's tells it to read the dataflow first, to search the Data Catalog when no node loads a census, and to load the street-trees skill before it writes a node's code.
-- `tools`: what its chat can do. Tree Counter reads the dataflow, searches the Data Catalog and adds nodes. A chat that lists skills holds `skill.read` without naming it here. [`tools.md`](https://github.com/urban-toolkit/curio/blob/main/agents/agent.curio.builtin@1/tools.md) describes every tool Curio gives agents.
+- `tools`: what its chat can do. Tree Counter reads the dataflow, searches the Data Catalog and adds nodes. A chat that lists skills holds `skill.read` without naming it here. [Agent tools](https://github.com/urban-toolkit/curio/blob/main/docs/AGENT-TOOLS.md) lists every tool Curio gives agents, by the id a manifest names.
 - `skills`: the skills it holds, by name, Curio's and your own. Without this field, the agent holds every skill Curio ships and none of yours; with an empty list, none.
 - `capabilities`: what the agent does, as ids such as `trees.count`. Curio finds the agent for each of its own tasks by its capability, never by its name, so an agent of yours that declares what one of Curio's agents does is picked where that agent would be.
 - `compatibleTargets`: where it attaches, `node`, `connection` or `canvas`.

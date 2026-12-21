@@ -10,6 +10,7 @@ deeper:
   - { doc: docs/examples/38-autark-solstice-sun-two-cities.md, label: "Example: histograms linked to their maps in one Autark node" }
   - { doc: docs/USAGE.md, anchor: vega-lite-node, label: "The Vega-Lite node" }
   - { doc: docs/USAGE.md, anchor: linking-charts, label: "Linking charts, and a video's player" }
+  - { doc: docs/USAGE.md, anchor: an-agents-selection, label: "An agent's selection" }
   - { doc: docs/README.md, anchor: examples, label: "Example gallery" }
 ---
 
@@ -50,3 +51,15 @@ A Simple View's player is a selection too, on `t_s`, the time in seconds. Draw a
 The marks follow the player as it plays and when you seek, and stay where it stands when you pause. They go when another card plays, when the Simple View's rows change, or when the edge or either node is removed. Nothing is drawn again, and no node runs.
 
 `t_s` is the time in the video, as **Sample Video Frames** writes it for each frame and **Split Audio** for each window. A table that holds clock times gets its `t_s` in a Python node before it is linked. A file cut from a longer one, such as the overlay of [Track Objects](/model-catalog/#run-a-model-in-a-dataflow) or a block of [Split Video](/data-catalog/#collections), holds where it starts in its own `t_s`, so the rows its player marks are in the longer file's time.
+
+## An agent's selection
+
+Ask the [View Analyst](/ai-agents/#look-at-what-the-dataflow-made) to select rows in a Vega-Lite chart or an Autark map, such as **Select the 20 tallest buildings in the chart**, and it selects them for everyone in the dataflow. The view needs a key field, which names its rows: a point selection over `fields` in a Vega-Lite chart, such as `"select": {"type": "point", "fields": ["building_id"]}`, or `selectFields` on a layer of an Autark map. Its chat shows the change, such as **Selected 20 buildings in Building heights**, with **Undo**.
+
+The selection belongs to the dataflow: every tab shows it in that view as the view's own, over the rows the view holds in that tab, and so does a tab opened later. The views linked to it light the same rows. A badge below the view says who made it, who asked, and how many of its values the view holds in your tab, such as **View Analyst, asked by Ana: 20 buildings, 15 here**.
+
+- A click or a brush of your own replaces it in your tab alone, and the badge then offers **Show**, which brings it back.
+- **Clear**, on the badge, takes it off the view for everyone. A watcher's badge has no **Clear**, and Ctrl+Z does not bring a cleared selection back.
+- After **Undo** or **Clear**, each tab's view goes back to the selection it showed before.
+- The view's [selection tags](/widgets/#hand-a-node-what-you-selected) take its ids once, in the tab of the person who asked, and the nodes that read them need a new run.
+- A view that loses its key field shows none, and its badge says so. A dataflow you make, import, save as a copy or duplicate starts with none, and the dashboard page shows none.

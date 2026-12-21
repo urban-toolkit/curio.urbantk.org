@@ -6,6 +6,7 @@ order: 100
 card: { poster: /media/dashboards/dashboard.webp, alt: "A dashboard with two charts" }
 deeper:
   - { doc: docs/USAGE.md, anchor: dashboards, label: "Dashboards in the usage guide" }
+  - { doc: docs/AGENT-CATALOG.md, anchor: dashboards, label: "Agents and the dashboard" }
 ---
 
 # Dashboards and sharing
@@ -18,7 +19,7 @@ Each node has a small circle labelled **Pin to dashboard** among the buttons in 
 
 After pinning, run the dataflow and save it. The dashboard shows the nodes that are pinned, drawn from the outputs your latest runs saved.
 
-[Agents](/ai-agents/) know which nodes are tiles, so you can ask one whether a chart is on the dashboard; only you pin and unpin. A specification an agent writes for a pinned Autark map is sent back when it loads data of its own, and the agent loads that data in a node before the map instead. An agent's Solve stops on such a map, says why and leaves it to you. The card of a plan that removed pinned nodes marks each as a **dashboard tile** and says how many left the dashboard.
+[Agents](/ai-agents/) know which nodes are tiles, so you can ask one whether a chart is on the dashboard. The [View Analyst](/ai-agents/#look-at-what-the-dataflow-made) pins and unpins nodes when you ask it, and a pin it makes saves the outputs feeding the tile, as your own pin does. It places and sizes tiles only when the dataflow's owner asks: an editor's View Analyst pins what the editor asks and says that placing tiles is the owner's. Its change lands at once, for everyone in the dataflow, and **Undo** in its chat takes it back. It never pins a node that loads its own data. A specification an agent writes for a pinned Autark map is sent back when it loads data of its own, and the agent loads that data in a node before the map instead. An agent's Solve stops on such a map, says why and leaves it to you. The card of a plan that removed pinned nodes marks each as a **dashboard tile** and says how many left the dashboard.
 
 ## Open the dashboard
 
@@ -36,6 +37,7 @@ Anyone viewing the dashboard can change its pinned controls, the widgets of ever
 - A viewer never changes the dataflow or the owner's Data Catalog, and putting a value back shows the saved results again.
 - What such a run makes is kept for 7 days, so the next viewer who picks the same values sees it at once.
 - A node that only a browser runs, such as an Autark computation on the GPU, runs in each viewer's own browser.
+- The [View Analyst](/ai-agents/#look-at-what-the-dataflow-made) and the [Evaluator](/ai-agents/#evaluate-what-the-dataflow-made) try the controls when you ask: they run the dashboard with values they pick, as a viewer's change does, and read the rows each tile then draws from. A try draws nothing, so the agent tells you what those rows hold, never how a tile would look. It changes and keeps nothing, and like a viewer's run it uses none of your keys.
 
 <LoopVideo src="/media/dashboards/dashboard.mp4" poster="/media/dashboards/dashboard.webp" label="Two charts are pinned and the dataflow is saved, then the dashboard opens and draws both charts without running anything." :w="1280" :h="768" />
 

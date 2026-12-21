@@ -75,6 +75,8 @@ const STAGES: { id: string; step: string; title: string; icon: string; text: str
 const CANVAS_AGENTS: Agent[] = [
   { name: 'Dataflow Builder', text: 'Plans a whole dataflow from a goal, then fills in its nodes.' },
   { name: 'Researcher', text: 'Explains a node or the dataflow, diagnoses errors, answers web questions as notes and checks facts.' },
+  { name: 'View Analyst', text: 'Reads what the dataflow made, sees its charts and maps and selects in them for everyone, and pins and tries the dashboard.' },
+  { name: 'Evaluator', text: 'Judges what a node or the dataflow made against its goal, with the checks it runs and the values it tries, and changes nothing.' },
 ]
 
 // The screenshot (scripts/media/clips.json, still "catalogs"), and the parts of it that get a highlight, in the
@@ -199,7 +201,7 @@ onBeforeUnmount(() => {
           <div>
             <h3>Agent Catalog <span class="curio-flow-count">Every stage</span></h3>
             <p class="curio-flow-text">
-              Four AI agents you attach to a node, a connection or the whole canvas. A change one makes lands at
+              AI agents you attach to a node, a connection or the whole canvas. A change one makes lands at
               once, and its chat can undo it. The Skill Catalog holds their skills, each telling an agent how to do
               a specific task.
               <a class="curio-flow-link is-agent" :href="withBase('/ai-agents/')">AI agents <Icon name="arrow" /></a>
@@ -269,8 +271,8 @@ onBeforeUnmount(() => {
         </div>
 
         <p class="curio-flow-helpers">
-          Behind them, three helpers do part of the work and are never attached: the Dataflow Planner, the Dataflow
-          Reader and the Generated Content Evaluator.
+          Behind them, helpers do part of the work and are never attached: the Dataflow Planner and the Dataflow
+          Reader.
         </p>
 
         <svg class="curio-flow-wires" aria-hidden="true">

@@ -22,12 +22,12 @@ Which skills an agent holds is part of the agent. Its details in the Agent Catal
 
 ## The skills Curio ships
 
-Curio's skills are the folders of its repository's [`skills/`](https://github.com/urban-toolkit/curio/tree/main/skills), and the agents Curio ships read them. The core skills, `nodes`, `node-control` and `compatibility`, are in every call of every agent. The procedures, `reuse-first`, `data-sources`, `package-contract`, `fact-checking` and `research-notes`, are the ones agents follow by name. The skills between them are the feature skills, on Curio's nodes and a dataflow's features.
+Curio's skills are the folders of its repository's [`skills/`](https://github.com/urban-toolkit/curio/tree/main/skills), and the agents Curio ships read them. The core skills, `nodes`, `node-control` and `compatibility`, are in every call of every agent. The procedures, `reuse-first`, `data-sources`, `package-contract`, `fact-checking` and `research-notes`, are the ones several agents follow by name, and `views` and `evaluation` are handed by name to the View Analyst's chat and the Evaluator's. The others are the feature skills, on Curio's nodes and a dataflow's features. Of those, `vega-lite-views` and `autark-views` go only to the agents that read and check views, the View Analyst and the Evaluator.
 
 | Skill | It tells an agent how to |
 |---|---|
 | `nodes` | pick node types, knowing what each takes and gives |
-| `node-control` | change a node's content, settings and runs as Curio allows |
+| `node-control` | write a node's code or spec: what it reads and what it hands on |
 | `compatibility` | connect outputs only to inputs that accept them |
 | `node-functions` | call Curio's `curio_*` functions from node code |
 | `catalogs` | find and load datasets, models and keys from the catalogs |
@@ -37,16 +37,21 @@ Curio's skills are the folders of its repository's [`skills/`](https://github.co
 | `vega-lite-maps` | draw a map with Vega-Lite |
 | `autark` | write an Autark document, from the grammar Curio ships |
 | `autark-starter` | start an Autark map from its node's starter document |
+| `vega-lite-views` | read, see and select in a Vega-Lite chart: its layers, its output, its point selections, its picture and its interaction edges |
+| `autark-views` | read, see and select in an Autark node's maps and plots: their layers, its output, their selections, their pictures and its interaction edges |
 | `map-edits` | write a Map Editor node's call and edits, keeping filters in their own node |
 | `interaction-edges` | link views with interaction edges and Data Pools |
 | `scenarios` | work with scenario sets, each scenario's scenario-specific nodes, shared context and shared outcomes, and the chips and colors that compare them |
 | `dashboards` | keep a dataflow's pinned tiles working on its dashboard |
+| `views` | work with any view: read what a node made, see the view, read the selections a message carries, and select rows in it for everyone |
+| `images` | see a photo, a video's frame, a recording or a raster a node made, say only what the picture shows, and compare two |
 | `provenance` | read a node's history and the agents' entries in it |
 | `reuse-first` | choose a node type: a listed template, then a package to add, then a written package |
-| `data-sources` | ground a data source before writing its loader: a typed path, a catalog dataset, a verified URL, a saved key, made-up data only when asked |
+| `data-sources` | ground a data source before writing its loader: a typed path, a catalog dataset, a verified URL, a saved key, values the user typed, made-up data only when asked |
 | `package-contract` | write a package's backend to Curio's contract |
 | `fact-checking` | check a fact against what was probed or fetched, labeling each finding |
 | `research-notes` | turn findings into notes on the dataflow, and place them on a note template: the built-in Note, a package to enlist, or a notes package to write |
+| `evaluation` | judge what a table, a chart, a map or a dashboard made against its goal, with the evidence of each finding, the checks and the values tried |
 
 ## Your own skills
 
