@@ -139,7 +139,7 @@ It answers in a short paragraph that starts with what it tested and what failed,
 
 Everyone in the dataflow reads the report. A picture shows only to whoever asked, and the rows a failed check finds in your own results show only when you own the dataflow or its owner can read every dataset they read; otherwise the card says they are left out.
 
-When the Node Builder or the Dataflow Builder writes a node's code, it can ask the Evaluator to check that code against the node's goal. Curio first runs that node's code once, on what its inputs show on your canvas, and keeps nothing; the check then judges what the node made, then its code. A chart's or a map's spec is not run: the check reads it against the columns its inputs hand it. If Curio cannot read an input's output on the server yet, such as one never run or one made in your browser, nothing runs and the check judges the code alone.
+When the Node Builder or the Dataflow Builder writes a node's code, it can ask the Evaluator to check that code against the node's goal. Curio first runs that node's code once, on what its inputs show on your canvas, and keeps nothing; the check then judges what the node made, then its code. While that run goes on, the chat shows it with its time, and **Stop** ends the reply at once. A chart's or a map's spec is not run: the check reads it against the columns its inputs hand it. If Curio cannot read an input's output on the server yet, such as one never run or one made in your browser, nothing runs and the check judges the code alone.
 
 ## What agents work with
 
