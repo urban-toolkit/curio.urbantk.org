@@ -54,7 +54,7 @@ The marks follow the player as it plays and when you seek, and stay where it sta
 
 ## An agent's selection
 
-Ask the [View Analyst](/ai-agents/#look-at-what-the-dataflow-made) to select rows in a Vega-Lite chart or in an Autark map or plot, such as **Select the 20 tallest buildings in the chart**, and it selects them for everyone in the dataflow. The view needs a key field, which names its rows: a point selection over `fields` in a Vega-Lite chart, such as `"select": {"type": "point", "fields": ["building_id"]}`, or `selectFields` on a layer of an Autark map or on an Autark plot. Its chat shows the change, such as **Selected 20 buildings in Building heights**, with **Undo**.
+Ask the [View Analyst](/ai-agents/#look-at-what-the-dataflow-made) to select rows in a Vega-Lite chart or in an Autark map or plot, such as **Select the 20 tallest buildings in the chart**, and it selects them for everyone in the dataflow. The view needs a key field, which names its rows: a point selection over `fields` in a Vega-Lite chart, such as `"select": {"type": "point", "fields": ["building_id"]}`, or `selectFields` on a layer of an Autark map or on an Autark plot. Its chat shows the change, such as **Selected 20 buildings in Building heights**, with **Undo**. The [Network Fixer](/ai-agents/#check-a-network-of-lines) selects the lines of the places it finds the same way.
 
 The selection belongs to the dataflow: every tab shows it in that view as the view's own, over the rows the view holds in that tab, and so does a tab opened later. The views linked to it light the same rows. A badge below the view says who made it, who asked, and how many of its values the view holds in your tab, such as **View Analyst, asked by Ana: 20 buildings, 15 here**.
 

@@ -16,13 +16,13 @@ A skill tells an [agent](/ai-agents/) how to do a specific task, such as writing
 
 ## Browse the skills
 
-Open **Skill Catalog** in the top bar of the Projects page. In the rail, **All skills** lists every skill and **Core** the three every call holds. Each card says whose the skill is. Click a card for its drawer: what the skill serves, the agents that use it and where it comes from. **View details** adds its text as an agent reads it, and its files.
+Open **Skill Catalog** in the top bar of the Projects page. In the rail, **All skills** lists every skill and **Core** the three every call holds. Each card says whose the skill is. Click a card for its drawer: what the skill serves, the agents that use it and where it comes from. **View details** adds its pictures, its text as an agent reads it, and its other files.
 
 Which skills an agent holds is part of the agent. Its details in the Agent Catalog list them, with **Add skill**, **Remove** and **Restore** ([Add and remove skills](/ai-agents/#add-and-remove-skills)), and a skill's name there opens that skill's details.
 
 ## The skills Curio ships
 
-Curio's skills are the folders of its repository's [`skills/`](https://github.com/urban-toolkit/curio/tree/main/skills), and the agents Curio ships read them. The core skills, `nodes`, `node-control` and `compatibility`, are in every call of every agent. The procedures, `reuse-first`, `data-sources`, `package-contract`, `fact-checking` and `research-notes`, are the ones several agents follow by name, and `views` and `evaluation` are handed by name to the View Analyst's chat and the Evaluator's. The others are the feature skills, on Curio's nodes and a dataflow's features. Of those, `vega-lite-views` and `autark-views` go only to the agents that read and check views, the View Analyst and the Evaluator.
+Curio's skills are the folders of its repository's [`skills/`](https://github.com/urban-toolkit/curio/tree/main/skills), and the agents Curio ships read them. The core skills, `nodes`, `node-control` and `compatibility`, are in every call of every agent. The procedures, `reuse-first`, `data-sources`, `package-contract`, `fact-checking` and `research-notes`, are the ones several agents follow by name, and three are handed by name to a chat: `views` to the View Analyst's and the Network Fixer's, `network-fixes` to the Network Fixer's and `evaluation` to the Evaluator's. The others are the feature skills, on Curio's nodes and a dataflow's features. Of those, `vega-lite-views` and `autark-views` go only to the agents that read and check views, the View Analyst, the Evaluator and the Network Fixer.
 
 | Skill | It tells an agent how to |
 |---|---|
@@ -45,6 +45,7 @@ Curio's skills are the folders of its repository's [`skills/`](https://github.co
 | `dashboards` | keep a dataflow's pinned tiles working on its dashboard |
 | `views` | work with any view: read what a node made, see the view, read the selections a message carries, and select rows in it for everyone |
 | `images` | see a photo, a video's frame, a recording or a raster a node made, say only what the picture shows, and compare two |
+| `network-fixes` | check a network of lines, such as sidewalks or streets: what a sound one is, the five kinds of problem one can have, each in words and drawn, how to find the places where its lines do not join and select them, which of them are no mistake, and which of the others the Map Editor's tools mend |
 | `provenance` | read a node's history and the agents' entries in it |
 | `reuse-first` | choose a node type: a listed template, then a package to add, then a written package |
 | `data-sources` | ground a data source before writing its loader: a typed path, a catalog dataset, a verified URL, a saved key, values the user typed, made-up data only when asked |

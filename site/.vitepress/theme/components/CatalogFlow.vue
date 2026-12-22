@@ -77,6 +77,7 @@ const CANVAS_AGENTS: Agent[] = [
   { name: 'Researcher', text: 'Explains a node or the dataflow, diagnoses errors, answers web questions as notes and checks facts.' },
   { name: 'View Analyst', text: 'Reads what the dataflow made, sees its charts and maps and selects in them for everyone, and pins and tries the dashboard.' },
   { name: 'Evaluator', text: 'Judges what a node or the dataflow made against its goal, with the checks it runs and the values it tries, and changes nothing.' },
+  { name: 'Network Fixer', text: 'Finds where the lines of a map, such as sidewalks or streets, do not join up, selects them for everyone and says how to mend them.' },
 ]
 
 // The screenshot (scripts/media/clips.json, still "catalogs"), and the parts of it that get a highlight, in the

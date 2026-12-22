@@ -43,7 +43,7 @@ The frontmatter holds the format's fields:
 
 A value that holds `: ` or ` #` goes in quotes, as street-trees' description does.
 
-The body holds the instructions an agent follows, such as street-trees' "Count the living trees only, unless the user asks for stumps or dead trees too". Keep `SKILL.md` under 500 lines. A file the body links sits one level below the folder, as street-trees' [`references/species.md`](https://github.com/urban-toolkit/curio/blob/main/docs/examples/skills/street-trees/references/species.md) does with the species a census may name, and a chat reads it when the body says to.
+The body holds the instructions an agent follows, such as street-trees' "Count the living trees only, unless the user asks for stumps or dead trees too". Keep `SKILL.md` under 500 lines. A file the body links sits one level below the folder, as street-trees' [`references/species.md`](https://github.com/urban-toolkit/curio/blob/main/docs/examples/skills/street-trees/references/species.md) does with the species a census may name, and a chat reads it when the body says to. A PNG or a JPEG in the folder, at most 1,600 pixels on a side and 1 MiB, is one of the skill's pictures: an agent whose model takes pictures sees it when it reads it, and the skill's details show it. Name it in the body as a Markdown image whose words are its caption, and say in words what it shows, for a model that takes no pictures.
 
 To check a skill against the format, install the format's reference validator with `pip install skills-ref==0.1.1` and run `agentskills validate` on the skill's folder.
 

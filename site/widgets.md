@@ -54,6 +54,6 @@ picked = [!! selection buildings !!]
 return input_0[input_0["osm_id"].isin(picked)]
 ```
 
-With nothing selected, the list is empty. A new selection marks the node as needing a new run, and the ids are saved with the dataflow. A tag holds at most 10,000 ids. A selection the [View Analyst](/ai-agents/#look-at-what-the-dataflow-made) makes for everyone reaches the view's tags once, in the tab of whoever asked it ([An agent's selection](/interactions/#an-agent-s-selection)).
+With nothing selected, the list is empty. A new selection marks the node as needing a new run, and the ids are saved with the dataflow. A tag holds at most 10,000 ids. A selection the [View Analyst](/ai-agents/#look-at-what-the-dataflow-made) or the [Network Fixer](/ai-agents/#check-a-network-of-lines) makes for everyone reaches the view's tags once, in the tab of whoever asked it ([An agent's selection](/interactions/#an-agent-s-selection)).
 
 <GuideFigure src="/media/widgets/selection-tag.webp" alt="An Autark map with one ZIP code picked, and a Python node that reads it" caption="From example 17: a ZIP code picked on an Autark map with a double-click, and a Python node whose code reads the picked ZIP codes through the zips selection tag, a peach chip. The node printed the one it was handed." :w="1220" :h="800" />
