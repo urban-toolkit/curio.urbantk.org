@@ -20,9 +20,11 @@ Linked views respond to each other: select marks in one chart or map, and the ma
 
 ## How linking works
 
-Draw an interaction edge between two views, and a selection in either marks the matching rows of the other: the receiving view sets a column called `interacted` to `"1"` on the selected rows and `"0"` on the rest, and highlights them without drawing again. A Vega-Lite chart and an Autark map link as easily as two charts. In the "Heterogeneous data + linked views" example, brushing the scatter highlights the matching tracts on the map, and a tract picked on the map lights its point in the scatter.
+Draw an interaction edge between two views, and a selection in either highlights the matching rows in both, without drawing the views again. A Vega-Lite chart marks its rows in a column called `interacted`, `"1"` on the selected rows and `"0"` on the rest, which its specification reads to style them. A Vega-Lite chart and an Autark map link as easily as two charts. In the "Heterogeneous data + linked views" example, brushing the scatter highlights the matching tracts on the map, and a tract picked on the map lights its point in the scatter.
 
-Link the views through a Data Pool instead when a Simple View shows the selection, when selections are combined with Merge (AND) or Merge (OR), when a Vega-Lite chart marks its own selection in `interacted`, or when three or more views share one selection. The pool's output feeds each view, and each view has an interaction edge to the pool.
+To share one selection among three or more views, draw an interaction edge between every two of them: three edges for three views, six for four. A view shows the selection made last, in it or in any view linked to it.
+
+Link the views through a Data Pool to combine their selections with Merge (AND) or Merge (OR). Draw an interaction edge from each view to the pool, and feed the views from the pool: the pool marks the rows the selections pick, and every view it feeds receives the marked rows, one with no interaction edge too.
 
 Removing an interaction edge, or a node at either end, removes the highlight it gave.
 
@@ -30,7 +32,7 @@ Removing an interaction edge, or a node at either end, removes the highlight it 
 
 ## Making an interaction edge
 
-Vega-Lite, Autark, Simple View and Data Pool nodes each have a handle on their top edge. Drag from one view's top handle to another view's, or to a Data Pool's: the interaction edge is drawn in red, with arrows at both ends. A top handle connects only to another top handle, and interaction edges do not change the order in which nodes run. Two Simple Views can't be linked to each other, since neither shows the other's selection.
+Vega-Lite, Autark, Simple View and Data Pool nodes each have a handle on their top edge. Drag from one view's top handle to another view's, or to a Data Pool's: the interaction edge is drawn in red, with arrows at both ends. A top handle connects only to another top handle, and interaction edges do not change the order in which nodes run.
 
 A typical linked dataflow, like the "Heterogeneous data + linked views" example, prepares its data, feeds it to two views, and links the two with one interaction edge.
 
@@ -38,9 +40,9 @@ A typical linked dataflow, like the "Heterogeneous data + linked views" example,
 
 ## Which views take part
 
-- **Vega-Lite** sends the selections declared in its specification's `params`: a point, such as `{"name": "pick", "select": "point"}`, or an interval brush. To show linked selections, read the `interacted` column in the specification, for example `"color": {"condition": {"test": "datum.interacted === '1'", "value": "red"}, "value": "grey"}`, and to show its own selection, the selection's name, for example `{"param": "brush", "empty": false, "value": "red"}`. On a `geoshape` map, use a point selection: a brush there selects nothing in the views linked to it.
+- **Vega-Lite** sends the selections declared in its specification's `params`: a point, such as `{"name": "pick", "select": "point"}`, or an interval brush. To show the newest selection of a linked chart, made in it or in another view, read the `interacted` column in the specification, for example `"color": {"condition": {"test": "datum.interacted === '1'", "value": "red"}, "value": "grey"}`. A chart with no link shows its own through the selection's name, for example `{"param": "brush", "empty": false, "value": "red"}`.
 - **Autark** sends picks on the map layer marked `"isPick": true`, made by double-clicking a feature, and brushes on a plot. It highlights linked selections in its maps and plots on its own. A node of [several views](/visualization/#several-views) has a dot of its own for each view with an `id`, beside the node's own dot, in the order of its panes; hovering one names the view and outlines its pane. An edge on a view's dot sends that view's selections alone and brings selections to that view alone, which the node's `links` carry on to the views they join. An edge on the node's own dot sends every view's selections and reaches every view.
-- **Simple View** sends a row when you click one of its image cards, and outlines in red the cards of the rows a Data Pool marks. While a video or a recording plays in one of its cards, it also sends where the player stands (see [Follow a video as it plays](#follow-a-video-as-it-plays)).
+- **Simple View** sends a row when you click one of its image cards, and highlights the rows a selection picks: image cards take a red border, the card you click among them, and a table linked straight to a chart or a map tints them. Behind a Data Pool, a table shows them in its `interacted` column. While a video or a recording plays in one of its cards, it also sends where the player stands (see [Follow a video as it plays](#follow-a-video-as-it-plays)).
 
 Views can also be linked inside a single node: a Vega-Lite specification with several views can connect them through its own `params`, and an Autark specification links a plot to a layer of a map through its `links`.
 
