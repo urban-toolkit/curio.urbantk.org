@@ -60,6 +60,8 @@ The **Media** package, in the [Node Catalog](/node-catalog/), has nodes for thes
 
 Each block's row holds its number in its video, `block`, and where it starts and ends in the video, `t_s` and `end_s`, with the video's own columns.
 
+To see a collection of rasters, such as a year's aerial photos, connect its Data Loading node, or a Python node that returns some of its rows, to a **Mosaic Map**, also in the Media package, and press play: the files draw side by side on an Autark map, which loads the part in view as you move it (see [Basemaps and large images](/visualization/#basemaps-and-large-images)). **Mosaic Rasters** is for a node that reads one raster.
+
 ## Save node outputs as datasets
 
 Among the buttons in a node's header, which show while the pointer is over the node, is a small database toggle, off by default. Turn it on and run the node: its output is saved to your Data Catalog as a computed dataset and appears in the drawer's **Computed** tab, ready to add to any dataflow. Running it again replaces the saved copy, and the dataflow must be saved for its outputs to be stored.

@@ -88,6 +88,16 @@ Each entry of `compute` is a pass, run in order. A GPGPU pass runs a function wr
 
 A map opens framed on what its layers draw, looking straight down on their middle. Its `camera` turns that view: `pitch` tilts it, `bearing` turns it to face a compass heading, `zoom` sets how far away the eye is, `center` is the `[longitude, latitude]` it looks at, and `motion` is a tour the map plays once it opens, which a drag, a scroll or a key stops. Pressing R frames the map again, turns it by its camera and plays its tour again. `terrain` raises the ground to the heights of a raster's band, with the flat layers draped over it and the buildings standing on it. `style` names one of autk-map's styles, such as `light`, or gives the nine colors of a style of your own; `highlightColor` colors the picked features, and `"showUi": false` hides the map's menu and legend.
 
+### Basemaps and large images
+
+A map's `basemap` draws an image under its layers, and loads the part in view as you move the map. Its `source` is a preset, such as `"osmLight"`, `"openStreetMap"`, or `"esriWorldImagery"` for aerial photos, or an image of your own: a raster too large for a layer, such as a city's aerial photo, or the rows of a raster [collection](/data-catalog/#collections), whose files draw side by side as one image. For an image of your own, `urlTemplate` names the input it comes in on:
+
+```json
+{ "map": { "basemap": { "source": { "urlTemplate": "input_0", "attribution": "Cook County" } }, "layerRefs": [{ "dataRef": "input_1" }] } }
+```
+
+Curio prepares a large image the first time a map draws it, which takes from seconds to a few minutes. The image is a picture only, with no legend, hover or color scheme, so draw a raster you color by its values as a layer. The **Mosaic Map** node of the Media package opens with such a map written.
+
 ### Plots
 
 A plot draws a table's rows as its `mark` says, such as bars, a scatter or lines, over the columns `axis` names, and `transform` bins or sorts them first, as a histogram does. `color` colors the marks by a column, `tickFormats` and `axisLabels` set the ticks and the axes' titles, `selection` draws rows as selected, and `events` lists the selections a click or a brush sends. A plot also draws a table with no geometry, such as the rows of a `sql` source. `markColor` and `highlightColor` color a plot's marks and its selected ones: every Autark plot on a page draws in the last ones set, so give every plot of a dataflow the same ones, or none.
