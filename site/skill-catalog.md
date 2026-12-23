@@ -45,7 +45,7 @@ Curio's skills are the folders of its repository's [`skills/`](https://github.co
 | `dashboards` | keep a dataflow's pinned tiles working on its dashboard |
 | `views` | work with any view: read what a node made, see the view, read the selections a message carries, and select rows in it for everyone |
 | `images` | see a photo, a video's frame, a recording or a raster a node made, say only what the picture shows, and compare two |
-| `network-fixes` | check a network of lines, such as sidewalks or streets: what a sound one is, the five kinds of problem one can have, each in words and drawn, how to find the places where its lines do not join and select them, which of them are no mistake, and which of the others the Map Editor's tools mend |
+| `network-fixes` | check a network of lines, such as sidewalks or streets, and mend it: what a sound one is, the five kinds of problem one can have, each in words and drawn, how to find the places where its lines do not join and select them, which of them are no mistake, which fix mends each of the others, what a person can mend with the Map Editor's tools, and how to save the network |
 | `provenance` | read a node's history and the agents' entries in it |
 | `reuse-first` | choose a node type: a listed template, then a package to add, then a written package |
 | `data-sources` | ground a data source before writing its loader: a typed path, a catalog dataset, a verified URL, a saved key, values the user typed, made-up data only when asked |
