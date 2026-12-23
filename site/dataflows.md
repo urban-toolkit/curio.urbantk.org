@@ -47,7 +47,7 @@ Code runs on the Curio server, not in your browser.
 
 ## Connecting nodes
 
-Drag from an output (on a node's right edge) to an input (on another node's left edge). Curio refuses a connection between types that do not fit, and one that would make a loop. An output can feed many nodes. A node that takes several inputs, such as Python Computation, Data Pool, Vega-Lite or Autark, shows a new empty input circle below each one you connect; in code and specs, each input is a chip or its name, `input_0` for the first circle, `input_1` for the second, and so on. The handle on top of views and Data Pools is for [interaction edges](/interactions/). To remove a connection, click it and press Delete or Backspace; deleting a node also removes its connections.
+Drag from an output (on a node's right edge) to an input (on another node's left edge). Curio refuses a connection between types that do not fit, and one that would make a loop. An output can feed many nodes. A node that takes several inputs, such as Python Computation, Data Pool, Simple View, Vega-Lite or Autark, shows a new empty input circle below each one you connect; in code and specs, each input is a chip or its name, `input_0` for the first circle, `input_1` for the second, and so on. The handle on top of views and Data Pools is for [interaction edges](/interactions/). To remove a connection, click it and press Delete or Backspace; deleting a node also removes its connections.
 
 ## Running a dataflow
 
