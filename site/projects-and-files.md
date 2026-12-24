@@ -32,7 +32,7 @@ Saving needs an account: on a server with sign-in, a guest can open dataflows bu
 
 Every account on the hosted Curio starts with its own copy of the example gallery, dataflows such as "Vega-Lite chained transforms" and "Autark PBF loading" that are ready to open and run. You can edit, rename and save them like any other project, but they cannot be deleted.
 
-On your own computer, the examples come from starting Curio with `--with-examples`, which the Docker image does (see [Install](/install/)).
+On your own computer, the examples come from starting Curio with `--with-examples`, which the Docker image does (see [Install](/install/)). Such a start also downloads the models that the examples run, about 4 GB the first time, while Curio is already open. Without Docker, they go to `~/.curio/model-weights`, one folder for all your clones and installs.
 
 <GuideFigure src="/media/projects-and-files/examples.webp" alt="The Projects page with example dataflows" caption="A brand-new account&#x27;s projects page, already holding its own copies of the example dataflows." :w="1280" :h="768" />
 

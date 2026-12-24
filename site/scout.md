@@ -47,7 +47,7 @@ Example 24, "SCOUT shadow model on Chicago Loop buildings", runs them on the bui
 
 <GuideFigure src="/media/scout/towers-lever.webp" alt="The Towers removed scenario's Map Editor node with a list of two edits" caption="The Map Editor node of Towers removed: SCOUT&#x27;s 15 buildings removed by building_id, and an edit added after them, Remove where height &gt; 200, for 20 removed in all." :w="560" :h="460" />
 
-Deep Umbra ships with Curio's repository and its Docker image; a pip install downloads its weights from GitHub the first time Accumulated Shadow runs.
+Deep Umbra ships with Curio's repository and its Docker image; a pip install downloads its weights from GitHub when it starts with `--with-examples`, or else the first time Accumulated Shadow runs.
 
 ## Shade in Lower Manhattan's parks
 

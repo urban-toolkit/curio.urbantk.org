@@ -29,7 +29,7 @@ Example 31 runs **Track Objects**, a node of SAM 3 in the [Model Catalog](/model
 - on a swimlane, each object's bar takes its label's color once the video passes the moment SAM 3 first saw it;
 - on an Autark map of the West Loop's streets, the walk's GPS fixes up to where the video stands take Autark's highlight color.
 
-Tracking the whole walk takes about three and a half minutes on a GPU. The first run downloads SAM 3's weights, 3.4 GB.
+Tracking the whole walk takes about three and a half minutes on a GPU. SAM 3's weights, 3.4 GB, download when Curio starts with the examples, or else at the first run.
 
 ## Frames, segments and blocks
 
