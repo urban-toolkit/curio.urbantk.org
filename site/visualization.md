@@ -98,6 +98,8 @@ A map's `basemap` draws an image under its layers, and loads the part in view as
 
 Curio prepares a large image the first time a map draws it, which takes from seconds to a few minutes. The image is a picture only, with no legend, hover or color scheme, so draw a raster you color by its values as a layer. The **Mosaic Map** node of the Media package opens with such a map written.
 
+An aerial photo you add from the Discovery Catalog needs no preparing: the map streams it from the photo's own service, and you select its tiles with a double-click ([Add an aerial photo](/discovery/#add-an-aerial-photo)).
+
 ### Plots
 
 A plot draws a table's rows as its `mark` says, such as bars, a scatter or lines, over the columns `axis` names, and `transform` bins or sorts them first, as a histogram does. `color` colors the marks by a column, `tickFormats` and `axisLabels` set the ticks and the axes' titles, `selection` draws rows as selected, and `events` lists the selections a click or a brush sends. A plot also draws a table with no geometry, such as the rows of a `sql` source. `markColor` and `highlightColor` color a plot's marks and its selected ones: every Autark plot on a page draws in the last ones set, so give every plot of a dataflow the same ones, or none.

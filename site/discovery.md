@@ -13,7 +13,7 @@ deeper:
 
 # Discovery Catalog
 
-The Discovery Catalog lists the places your Curio server can reach for data and models: open data portals such as city open data sites, storage such as folders and public buckets, services such as OpenStreetMap and Mapillary that answer for an area, and Hugging Face's image segmentation models. A dataset you take from it lands in your [Data Catalog](/data-catalog/) like a file you imported yourself, and a model lands in your [Model Catalog](/model-catalog/).
+The Discovery Catalog lists the places your Curio server can reach for data and models: open data portals such as city open data sites, storage such as folders and public buckets, services such as OpenStreetMap and Mapillary that answer for an area, aerial photos that maps stream, and Hugging Face's image segmentation models. A dataset you take from it lands in your [Data Catalog](/data-catalog/) like a file you imported yourself, and a model lands in your [Model Catalog](/model-catalog/).
 
 ## The sources
 
@@ -55,6 +55,12 @@ A service has nothing to browse. You say where, and it answers with one dataset:
 - **Google Street View** gives one image per panorama and heading for a box. Google bills its requests to your key.
 
 Click **Download** on the row you want, and set the **Area**: a place you search for, coordinates, the extent of a dataset you have, or, for OpenStreetMap, named areas. The photos and images land as one collection in your Data Catalog, which a **Data Loading** node reads one row per photo.
+
+## Add an aerial photo
+
+Some sources are **endpoints**: an aerial photo that its service gives as map tiles, such as those of Cook County, New York State, Rio de Janeiro, France and the Netherlands. Open the source that covers your place, and click **Add to Data Catalog**. That adds the whole photo and downloads nothing. On the canvas, wire its **Data Loading** node into an **Autark** node: the map draws the photo, and streams the part in view straight from the service as you move.
+
+A node downloads only the tiles it reads. Double-click the photo's tiles on the map to select them, and [hand the node what you selected](/widgets/#hand-a-node-what-you-selected): Tile2Net's **Extract Sidewalks** then finds the sidewalks of that block (see [Model Catalog](/model-catalog/#run-a-model-in-a-dataflow)). Curio keeps a downloaded tile for 7 days, for every account of the server.
 
 ## Add a model
 

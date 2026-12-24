@@ -10,11 +10,13 @@ deeper:
   - { doc: docs/examples/10-street-vision-cv-analysis.md, label: "Example 10: street-level computer vision" }
   - { doc: packages/curio.segmentation@1/README.md, label: "The Segmentation package" }
   - { doc: packages/model.curio.sam3@1/README.md, label: "SAM 3 and its two nodes" }
+  - { doc: packages/model.curio.tile2net@1/README.md, label: "Tile2Net and its two nodes" }
+  - { doc: docs/examples/41-tile2net-south-loop-sidewalks.md, label: "Example 41: how good a sidewalk map from an aerial photo is" }
 ---
 
 # Model Catalog
 
-The Model Catalog holds the trained models your nodes run. Each model is a model package: the model's weights and their license, with the node that runs it. **DDRNet23-Slim**, which labels every pixel of a street photo as road, sidewalk, building, vegetation, sky and 14 other classes, with the same results on every x86 CPU, ships with Curio, and so do SCOUT's Deep Umbra and weather GNN (see [SCOUT examples](/scout/)). So does **SAM 3**, which finds the objects a short phrase names, such as *curb ramp* or *traffic cone*, in images and videos. Models you add from the [Discovery Catalog](/discovery/), or import as a package, land here too.
+The Model Catalog holds the trained models your nodes run. Each model is a model package: the model's weights and their license, with the node that runs it. **DDRNet23-Slim**, which labels every pixel of a street photo as road, sidewalk, building, vegetation, sky and 14 other classes, with the same results on every x86 CPU, ships with Curio, and so do SCOUT's Deep Umbra and weather GNN (see [SCOUT examples](/scout/)). So do **SAM 3**, which finds the objects a short phrase names, such as *curb ramp* or *traffic cone*, in images and videos, and **Tile2Net**, which finds the sidewalks and crosswalks in an aerial photo and draws the pedestrian network from them. Models you add from the [Discovery Catalog](/discovery/), or import as a package, land here too.
 
 ## Browse the models
 
@@ -26,7 +28,7 @@ Open **Model Catalog** in the top bar of the Projects page. Each card is one mod
 
 On the canvas, click **Model Catalog** in the top bar, or open the **Model Catalog** dropdown in the Tools panel and click **Browse Model Catalog +**. The drawer has two tabs: **Browse all**, and **In project** for the models this dataflow has. **Add to project** lists the model's permissions and libraries, then installs them. **Remove from project** takes a model out of the dataflow; it is refused while the model's node, or a node the model was dropped onto, is on the canvas, and its confirmation names every dataflow whose code loads the model.
 
-Drag a model's card onto the canvas, and its node appears where you drop it: **Image Segmentation** for DDRNet23-Slim, **Accumulated Shadow** for Deep Umbra and **Weather Routing** for the weather GNN. SAM 3's card offers its two nodes, **Track Objects** and **Segment Images**, in a menu where you drop it, and makes the one you pick. When the dataflow does not have the model yet, the review of **Add to project** comes first, and the node appears once the model and its libraries are installed.
+Drag a model's card onto the canvas, and its node appears where you drop it: **Image Segmentation** for DDRNet23-Slim, **Accumulated Shadow** for Deep Umbra and **Weather Routing** for the weather GNN. SAM 3's card offers its two nodes, **Track Objects** and **Segment Images**, in a menu where you drop it, and makes the one you pick. Tile2Net's offers **Extract Sidewalks** and **Screen Tiles** the same way. When the dataflow does not have the model yet, the review of **Add to project** comes first, and the node appears once the model and its libraries are installed.
 
 ## Run a model in a dataflow
 
@@ -40,6 +42,13 @@ Segmentation (`curio.segmentation@1`) has no node of its own. DDRNet23-Slim's pa
 - **Segment Images** finds what its **Labels** name in each image of a collection, or in each frame **Sample Video Frames** took from a video. Each row starts with the columns Image Segmentation gives, so a chart made for Image Segmentation reads them as they are: the label whose objects cover the most of the image (`dominant_class`) and each label's share of it (`<label>_pct`). Then come how many objects of each label it holds (`<label>_objects`) and an overlay of their masks, boxes and labels, which **Simple View** shows beside the image. An object found twice counts once, and each mask loses its small holes and specks, as in Track Objects. **Labels** starts with all 35 of the package's labels, and fewer run faster. **Score threshold** is the score SAM 3 needs to keep an object, and **Maximum images per run**, 300 at first, the most images one run looks at: more rows stop the node before SAM 3 loads.
 
 Both nodes run on the GPU when the Curio server has one, and on its CPU otherwise. The first time a node runs SAM 3 on a Curio server, it downloads SAM 3's weights, 3.4 GB, which can take minutes; meanwhile the node says which file is coming and how far it has come.
+
+**Tile2Net** reads an aerial photo whose pixels are about 0.3 m or finer. It has two nodes:
+
+- **Extract Sidewalks** takes the photo as the map tiles you select on a map ([Add an aerial photo](/discovery/#add-an-aerial-photo)), or as a GeoTIFF. It returns the areas of the sidewalks and crosswalks it finds, the lines of the pedestrian network, and two rasters: the class of each pixel, and how sure the model is of it. A run reads the photo in squares of about 230 m, at most **Maximum windows per run** of them (48 at first).
+- **Screen Tiles** takes the same photo, and what Extract Sidewalks made of it, and says which map tiles to look at first: those where the areas and the lines disagree, and whose photo has something in common with other tiles where they disagree, such as dark ground. It names places to check, not errors.
+
+The first time a node runs Tile2Net on a Curio server, it downloads the model's weights, 578 MB. [Example 41](https://github.com/urban-toolkit/curio/blob/main/docs/examples/41-tile2net-south-loop-sidewalks.md) compares Tile2Net's sidewalk map of Chicago's South Loop with OpenStreetMap's sidewalks and Project Sidewalk's labels, and finds the shortest walk over it between two places.
 
 To run another model of the same type, drag its card onto the node: the node's `curio_load_model` line names that model, and the rest of its code stays as it is. A model of another type is refused, with a message naming both types.
 
