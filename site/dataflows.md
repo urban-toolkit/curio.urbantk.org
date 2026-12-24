@@ -6,6 +6,7 @@ order: 10
 card: { poster: /media/dataflows/build.webp, alt: "A Data Loading node connected to a Data Transformation node" }
 deeper:
   - { doc: docs/ARCHITECTURE.md, anchor: execution-pipeline, label: "What happens when a node runs" }
+  - { doc: docs/USAGE.md, anchor: running-a-dataflow, label: "What runs again, and what an opened dataflow shows" }
   - { doc: docs/examples/02-vega-lite-spatial-density.md, label: "Example: one table feeding several views" }
   - { doc: docs/examples/04-vega-lite-multi-flow-dashboard.md, label: "Example: joining flows in nodes with two inputs" }
   - { doc: docs/examples/26-several-inputs.md, label: "Example: several inputs in every node kind that takes them" }
@@ -54,6 +55,8 @@ Drag from an output (on a node's right edge) to an input (on another node's left
 Press **Run this node**, the play button at the left of a node's header, or select the node and press Ctrl+Enter (Cmd+Enter on a Mac), which also works inside its editor. Upstream nodes that have not run successfully, or whose code has changed, run first. The node then reads **Done** or **Error**; a code node prints its output below its editor, and offers to install a Python library it is missing.
 
 The **Run all nodes** button, at the bottom of the left column, runs the whole dataflow in order and turns into a stop button while it runs. When a node fails, the nodes after it do not run, and each says that the node feeding it failed; the rest of the dataflow still runs.
+
+A saved dataflow opens with each node's last result, whoever ran it, and the charts and maps drawn from those results; nothing runs. A node that changed since it ran shows that result without the check mark beside its title. **Run all nodes** uses a code node's last result again while nothing that made it has changed. **Run this node** always runs the node: use it when the code reads what can change by itself, such as a web API.
 
 <LoopVideo src="/media/dataflows/build.mp4" poster="/media/dataflows/build.webp" label="A dataset dragged onto the canvas becomes a Data Loading node, which is connected to a Data Transformation node, run with the play button and saved." :w="1280" :h="768" />
 
