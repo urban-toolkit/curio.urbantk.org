@@ -18,7 +18,7 @@ Curio is a framework for urban visual analytics: you load city data, prepare it 
 
 A dataflow is a set of nodes joined by connections. Each node does one step: it takes what the nodes connected to its input produced, runs, and passes its own result on. Results travel as tables (pandas DataFrames, or GeoDataFrames with geometry), single values, lists, JSON or rasters.
 
-Nodes work at different levels. Some hold Python or JavaScript code, some hold a declarative grammar such as a Vega-Lite chart spec, and some offer widgets, so people with different skills can build one analysis together. Pressing a node's play button runs it, after first running whatever it depends on that is out of date.
+Nodes work at different levels. Some hold Python or JavaScript code, some hold a declarative grammar such as a Vega-Lite chart spec, and some offer widgets, so people with different skills can build one analysis together. **Run this node**, the play button in a node's header, runs it, after first running whatever it depends on that is out of date.
 
 Curio also keeps the dataflow's history as you work, and **View > Provenance** lists its earlier versions in a drawer, so you can step back through them (see [Provenance](/provenance/)).
 

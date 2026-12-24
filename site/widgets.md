@@ -32,7 +32,7 @@ When the node runs, each chip is replaced by its value, written in the code's la
 
 <GuideFigure src="/media/widgets/code-chips.webp" alt="A Python node's code with widget chips, under the closed Widgets category" caption="A Python node's code with its five widgets as chips. Above it, the Widgets category, closed, counts them: a click lists their tags." :w="526" :h="350" />
 
-Values are saved with the dataflow. Changing one marks the node as needing a new run, so **Run** and **Run All** run it again. With **View > Run stale nodes automatically** on, the change runs the node and the nodes below it by itself, half a second after the last change, so a slider drag runs them once. A chip whose name the node has no widget for stops the run with a message naming it.
+Values are saved with the dataflow. Changing one marks the node as needing a new run, so **Run this node** and **Run all nodes** run it again. With **View > Run stale nodes automatically** on, the change runs the node and the nodes below it by itself, half a second after the last change, so a slider drag runs them once. A chip whose name the node has no widget for stops the run with a message naming it.
 
 ## Share a value across nodes
 

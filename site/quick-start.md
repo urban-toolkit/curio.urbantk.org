@@ -44,7 +44,7 @@ df = pd.DataFrame(data=d)
 return df
 ```
 
-Click the orange play button at the left of the node's header, or press Ctrl+Enter (Cmd+Enter on a Mac) while you edit it. The node shows **Done** when the run succeeds and **Error** when it fails.
+Click **Run this node**, the orange play button at the left of the node's header, or press Ctrl+Enter (Cmd+Enter on a Mac) while you edit it. The node shows **Done** when the run succeeds and **Error** when it fails.
 
 <GuideFigure src="/media/quick-start/data-loading.webp" alt="A Data Loading node with the table code" caption="A Data Loading node holds the table code, with the play button at the left of its header and Done after its run." :w="1280" :h="768" />
 
@@ -62,7 +62,7 @@ Drag the **Vega-Lite** tile onto the canvas, then drag from the handle on the ri
 }
 ```
 
-Click the Vega-Lite node's play button, and the chart appears in the node with one bar per letter. Playing a node first runs any node upstream of it that has not run yet or whose code changed, and **Run all nodes**, at the bottom of the rail, runs the whole dataflow.
+Click **Run this node** on the Vega-Lite node, and the chart appears in the node with one bar per letter. Running a node first runs any node upstream of it that has not run yet or whose code changed, and **Run all nodes**, at the bottom of the rail, runs the whole dataflow.
 
 <LoopVideo src="/media/quick-start/quickstart-chart.mp4" poster="/media/quick-start/quickstart-chart.webp" label="The Data Loading node is connected to a new Vega-Lite node, the bar chart spec is pasted into its grammar editor, and pressing play draws one bar per letter." :w="1280" :h="768" />
 
