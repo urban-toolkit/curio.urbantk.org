@@ -38,7 +38,7 @@ To share a package, click the download icon on its row in the **Node Catalog** d
 
 Nodes often need Python libraries, and Curio installs them in three ways:
 
-- **With a package.** Adding a package installs the libraries it declares. Opening one of your dataflows that uses packages you do not have installs those too, and a message says so. A package that is not installed automatically, such as a very large one, shows **Missing node package** on its nodes, with a button that opens the Node Catalog on it.
+- **With a package.** Adding a package installs the libraries it declares. Opening one of your dataflows that uses packages you do not have installs those too, one at a time, and a message says so. If one of them cannot be installed, its nodes show **Missing node package**. When the catalog has the package, a button on the card opens it there: click **Install** to try again.
 - **When a node needs one.** If your code imports a library that is not installed, the node's error names the library and offers a button to install it, then **Run node** to try again.
 - **By hand.** **File > Installed libraries** lists every library and where it came from. Type a Python library, such as `numpy` or `scikit-learn==1.4.0`, and click **Add**. JavaScript libraries only arrive with the packages that declare them.
 
