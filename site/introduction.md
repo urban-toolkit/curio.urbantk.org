@@ -40,11 +40,11 @@ A selection in one chart or map highlights the matching rows in the views linked
 
 ## The hosted instance or your own computer
 
-The hosted instance runs in your browser with nothing to install. It has accounts: sign in to save your work, and each new account starts with its own copies of the example dataflows. You can also continue as a guest to look around, without saving.
+The hosted instance runs in your browser with nothing to install. It has accounts: sign in to save your work. Everyone finds Curio's example dataflows there with their results, and copies one to their account to change it and keep the changes. You can also continue as a guest to look around, without saving.
 
 Running Curio yourself, with pip or Docker, puts its three parts on your computer: a backend that stores your projects, a sandbox that runs node code, and the web app. A local Curio signs you in automatically and can read files from your own disk. To host Curio for a group, with accounts, see [Run your own server](/self-hosting/).
 
-<GuideFigure src="/media/projects-and-files/examples.webp" alt="The Projects page with example dataflows" caption="The Projects page of a brand-new account already holds its own copies of the example dataflows." :w="1280" :h="768" />
+<GuideFigure src="/media/projects-and-files/examples.webp" alt="The Projects page with example dataflows" caption="The Projects page of a brand-new account lists Curio&#x27;s example dataflows." :w="1280" :h="768" />
 
 ## Where to go next
 

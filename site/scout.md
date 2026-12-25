@@ -21,7 +21,7 @@ deeper:
 
 ## Find them
 
-The five dataflows are in the examples every account starts with, under **By source** on the projects page: "SCOUT shadow model on Chicago Loop buildings" (example 24) under **Examples**, and four under **Tests**: "Chicago Loop shadow with towers removed or edited", "Lower Manhattan park shade with towers removed or capped", "Quad Cities flood depth, nature-based solutions and vulnerability" and "Routing around rain and wind in downtown Chicago". The **SCOUT** tag in the [rail](/projects-and-files/#the-projects-page) lists every dataflow that uses a SCOUT node, model or dataset. On your own computer they come with `--with-examples`, which also installs the Rasterization and Vega-Lite packages and SCOUT's model packages.
+The five dataflows are among Curio's [examples](/projects-and-files/#the-examples), under **By source** on the projects page: "SCOUT shadow model on Chicago Loop buildings" (example 24) under **Examples**, and four under **Tests**: "Chicago Loop shadow with towers removed or edited", "Lower Manhattan park shade with towers removed or capped", "Quad Cities flood depth, nature-based solutions and vulnerability" and "Routing around rain and wind in downtown Chicago". The **SCOUT** tag in the [rail](/projects-and-files/#the-projects-page) lists every dataflow that uses a SCOUT node, model or dataset. On your own computer they come with `--with-examples`, which also installs the Rasterization and Vega-Lite packages and SCOUT's model packages.
 
 ## Building rasters and shadows
 

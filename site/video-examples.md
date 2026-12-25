@@ -20,7 +20,7 @@ Three examples turn what cameras record into data you can map and chart. Two fol
 
 ## Find them
 
-The three dataflows are in the examples every account starts with, under **Examples** in **By source** on the [projects page](/projects-and-files/#the-projects-page): "SideSeeing: objects tracked along a walk" (example 31), "SAGE-IDOT rail crossings" (example 32) and "SideSeeing: frames, segments and blocks" (example 33). The **Computer vision** tag in the rail lists the two that run SAM 3, and the **Video** data type the two walks.
+The three dataflows are among Curio's [examples](/projects-and-files/#the-examples), under **Examples** in **By source** on the [projects page](/projects-and-files/#the-projects-page): "SideSeeing: objects tracked along a walk" (example 31), "SAGE-IDOT rail crossings" (example 32) and "SideSeeing: frames, segments and blocks" (example 33). The **Computer vision** tag in the rail lists the two that run SAM 3, and the **Video** data type the two walks.
 
 ## Objects along a walk
 

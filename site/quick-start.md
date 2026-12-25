@@ -17,11 +17,11 @@ This page builds a first dataflow in the hosted instance: a small table made in 
 
 ## Sign in
 
-Open the hosted instance and choose **Create account** on the sign-in page. A name, a username and a password are enough; the email is optional. A new account opens on the **Projects** page, which already holds its own copies of the example dataflows for you to open and change.
+Open the hosted instance and choose **Create account** on the sign-in page. A name, a username and a password are enough; the email is optional. A new account opens on the **Projects** page, which lists Curio's example dataflows for you to open and copy.
 
 <TryIt path="/auth/signup" label="Create an account" />
 
-**Continue as Guest** lets you look around without an account. A guest cannot save dataflows, but what they change in an example, a new dataflow once they add an agent or a dataset to it, and the datasets they import or download stay theirs alone until they sign out or the server restarts.
+**Continue as Guest** lets you look around without an account. A guest cannot save dataflows, but what they change in an example, a new dataflow once they add an agent or a dataset to it, and the datasets they import or download stay theirs alone until they sign out or the server restarts. **Create an account**, in the message at the top of an example, takes the guest's changes to it along.
 
 <LoopVideo src="/media/quick-start/signup.mp4" poster="/media/quick-start/signup.webp" label="The Create an account form is filled in with a name, a username and a password, and the new account lands on its Projects page." :w="1280" :h="768" />
 

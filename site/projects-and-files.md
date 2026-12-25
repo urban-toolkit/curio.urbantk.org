@@ -1,6 +1,6 @@
 ---
 title: "Projects and files"
-description: "Your projects, the examples every account starts with, saving and loading dataflows, and Jupyter notebooks."
+description: "Your projects, Curio's examples, saving and loading dataflows, and Jupyter notebooks."
 group: using
 order: 20
 card: { poster: /media/projects-and-files/examples.webp, alt: "The Projects page with example dataflows" }
@@ -14,27 +14,34 @@ deeper:
 
 # Projects and files
 
-Every dataflow you save is a project, listed on the projects page. There you open, rename, copy and delete projects and import Jupyter notebooks, while the canvas's **File** menu saves a dataflow to a file on your computer and loads one back.
+Every dataflow you save is a project, listed on the projects page beside the examples that come with Curio. There you open, rename, copy and delete projects and import Jupyter notebooks, while the canvas's **File** menu saves a dataflow to a file on your computer and loads one back.
 
 ## The projects page
 
 **+ New Dataflow** opens an empty canvas, which becomes a project the first time you save it. The **Search projects…** box filters the list by name, the sort menu orders it by recent activity, name or creation date, and **Grid** and **List** switch the layout. Each card shows a thumbnail of the dataflow and a revision number that goes up as the dataflow changes.
 
-The rail on the left filters the list: **Your dataflows**, **By source** (the Use cases, Examples and Tests that ship with Curio), **Tags**, **Data type**, **City**, **Topic** and **Complexity**. Tags name the tools a dataflow uses, such as Autark, Vega-Lite, GeoPandas or GPU compute, and **SCOUT** when it uses a SCOUT node, model or dataset. Curio sets them from the dataflow's nodes, code, models and datasets, and from what its [packages declare](/packages/#icons-tags-and-data-types), as the dataflow changes; add your own with **+ Category** under the dataflow's title on the canvas.
+The rail on the left filters the list: **By user** (**Curio**, whose dataflows ship with it, and you), **By source** (the Use cases, Examples and Tests that ship with Curio), **Tags**, **Data type**, **City**, **Topic** and **Complexity**. Tags name the tools a dataflow uses, such as Autark, Vega-Lite, GeoPandas or GPU compute, and **SCOUT** when it uses a SCOUT node, model or dataset. Curio sets them from the dataflow's nodes, code, models and datasets, and from what its [packages declare](/packages/#icons-tags-and-data-types), as the dataflow changes; add your own with **+ Category** under the dataflow's title on the canvas.
 
-Double-click a card to open it, or click it once to see its details, with **Open dataflow**, **Rename**, **Duplicate** and **Delete**; right-clicking a card offers the same actions. **Duplicate** adds a copy, its results and datasets included, with "(copy)" after its name, and **Delete** asks you to confirm, then deletes the project permanently. From the canvas, **File > Go to projects** or the Curio logo brings you back here.
+Double-click a card to open it, or click it once to see its details, with **Open dataflow**, **Rename**, **Duplicate** and **Delete**; right-clicking a card offers the same actions. **Duplicate** adds a copy, its results and datasets included, with "(copy)" after its name, and **Delete** asks you to confirm, then deletes the project permanently. A card that says **By Curio** offers **Open dataflow** and **Copy to my account** (see [The examples](#the-examples)). From the canvas, **File > Go to projects** or the Curio logo brings you back here.
 
-Saving needs an account: on a server with sign-in, a guest can open dataflows but not save or duplicate them. On a hosted Curio, what a guest changes in an example, and a new dataflow once the guest adds an agent or a dataset to it, are kept for that guest alone until they sign out or the server restarts. The projects page lists those new dataflows first, marked **Kept for this visit**.
+Saving needs an account: on a server with sign-in, a guest can open dataflows but not save or duplicate them. On a hosted Curio, what a guest changes in an example, and a new dataflow once the guest adds an agent or a dataset to it, are kept for that guest alone until they sign out or the server restarts. The projects page lists those new dataflows first, marked **Kept for this visit**. To keep what they changed in an example, a guest presses **Create an account** in the message at the top of its canvas. Once they have signed up, or signed in from there, Curio copies the example to the account, with the changes and their results, and opens the copy.
 
 <LoopVideo src="/media/projects-and-files/projects.mp4" poster="/media/projects-and-files/projects.webp" label="The projects page, with the search box, the switch between grid and list views, and the Import Jupyter notebook button." :w="1280" :h="768" />
 
 ## The examples
 
-Every account on the hosted Curio starts with its own copy of the example gallery, dataflows such as "Vega-Lite chained transforms" and "Autark PBF loading" that are ready to open and run. You can edit, rename and save them like any other project, but they cannot be deleted.
+The example gallery, with dataflows such as "Vega-Lite chained transforms" and "Autark PBF loading", belongs to an account named Curio, and everyone opens the same ones. On the hosted Curio each opens with its results.
 
-On your own computer, the examples come from starting Curio with `--with-examples`, which the Docker image does (see [Install](/install/)). Such a start also downloads the models that the examples run, about 4 GB the first time, while Curio is already open. Without Docker, they go to `~/.curio/model-weights`, one folder for all your clones and installs.
+With an account, you can run an example and change its code and widgets. That stays in your own tab: nobody else sees it, and it is gone once you close or reload the page. To keep a change, to add or move nodes, or to work with agents, copy the example to your account:
 
-<GuideFigure src="/media/projects-and-files/examples.webp" alt="The Projects page with example dataflows" caption="A brand-new account&#x27;s projects page, already holding its own copies of the example dataflows." :w="1280" :h="768" />
+- on the canvas, press **Copy to my account** in the message at the top. The copy opens in place of the example, with the changes you made and their results;
+- on the projects page, choose **Copy to my account** in the example's details or its right-click menu.
+
+The copy is a project like any other: edit, rename, share or delete it.
+
+On your own computer, the examples come from starting Curio with `--with-examples`, which the Docker image does (see [Install](/install/)). Such a start also downloads the models that the examples run, about 4 GB the first time, while Curio is already open. Without Docker, they go to `~/.curio/model-weights`, one folder for all your clones and installs. An example opens there without results until you run it, and with them from then on.
+
+<GuideFigure src="/media/projects-and-files/examples.webp" alt="The Projects page with example dataflows" caption="A brand-new account&#x27;s projects page, with Curio&#x27;s examples ready to open." :w="1280" :h="768" />
 
 ## Saving to a file and loading one
 

@@ -31,7 +31,7 @@ curio.example.org {
 
 ## Sign-in and isolation
 
-Always start with the `docker-compose.deploy.yml` overlay. `docker-compose.yml` alone runs Curio as a local tool with no login, so anyone who can reach the address gets in. The overlay adds `--deploy`, which turns on accounts and projects. It also seeds the example projects, turns off publishing to the shared Node Catalog, and restarts the container after a reboot. Your own `docker-compose.site.yml` adds this site's flags (see [Configuration](#configuration)).
+Always start with the `docker-compose.deploy.yml` overlay. `docker-compose.yml` alone runs Curio as a local tool with no login, so anyone who can reach the address gets in. The overlay adds `--deploy`, which turns on accounts and projects. It also gives the example dataflows to an account named Curio, turns off publishing to the shared Node Catalog, and restarts the container after a reboot. Your own `docker-compose.site.yml` adds this site's flags (see [Configuration](#configuration)).
 
 ```bash
 export COMPOSE_FILE=docker/docker-compose.yml:docker/docker-compose.deploy.yml:docker/docker-compose.site.yml
@@ -40,7 +40,15 @@ docker compose up -d
 docker compose logs curio | grep CURIO_NO_AUTH   # must print CURIO_NO_AUTH=0
 ```
 
-Visitors sign up with a username and password, or continue as a guest unless the backend runs with `CURIO_ENV=prod`. All guests share one account and cannot install libraries. What a guest changes or runs in an example, by hand or through its agents, the dataflows it starts with **File > New**, and the datasets it imports or downloads stay that guest's own, and a restart clears them. Each node's Python runs in a short-lived child process under an unprivileged account, with memory and CPU capped, no network, and no access to the user database or other users' stored data. A `--deploy` that cannot set this up refuses to start. The Docker image has what it needs, and the app's version badge shows whether node code is isolated. Every user's nodes run under that one account and can run any Python within those limits, so give accounts to people you would trust with code on the server.
+Everyone opens the same examples, so run them once the stack is up, and again after each update. Nobody signs in to Curio's account; this command runs its dataflows, two at a time, and names each node that fails:
+
+```bash
+docker compose exec curio python curio.py examples run
+```
+
+It leaves the nodes that only a browser runs, such as an Autark node that computes on the GPU. The [deployment guide](https://github.com/urban-toolkit/curio/blob/main/docs/DEPLOYMENT.md#curios-dataflows) says how to run those too, on a server with a GPU and Chrome, and which three examples need the bucket mount service.
+
+Visitors sign up with a username and password, or continue as a guest unless the backend runs with `CURIO_ENV=prod`. All guests share one account and cannot install libraries. What a guest changes or runs in an example, by hand or through its agents, the dataflows it starts with **File > New**, and the datasets it imports or downloads stay that guest's own, and a restart clears them. A guest who creates an account from an example's message takes the changes to that example along. Each node's Python runs in a short-lived child process under an unprivileged account, with memory and CPU capped, no network, and no access to the user database or other users' stored data. A `--deploy` that cannot set this up refuses to start. The Docker image has what it needs, and the app's version badge shows whether node code is isolated. Every user's nodes run under that one account and can run any Python within those limits, so give accounts to people you would trust with code on the server.
 
 ## Configuration
 

@@ -11,7 +11,7 @@ deeper:
 
 # Scenario Catalog
 
-The Scenario Catalog lists the [scenarios](/scenarios/) of all your projects, the examples in your account included. It keeps no copy of its own: scenarios live in their projects, so editing a project changes its scenarios in the catalog, and deleting a project removes them.
+The Scenario Catalog lists the [scenarios](/scenarios/) of all your projects and of Curio's examples. It keeps no copy of its own: scenarios live in their projects, so editing a project changes its scenarios in the catalog, and deleting a project removes them.
 
 ## Browse the scenarios
 
