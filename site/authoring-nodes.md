@@ -39,7 +39,7 @@ A package that ships Python modules beside its templates gives you a node for an
 
 <GuideFigure src="/media/authoring-nodes/node-from-function.webp" alt="The New node from a Python function dialog" caption="New node from a Python function, for season_factor in the Deep Umbra model package: its season parameter becomes a text widget that starts at winter, and the node goes into a new package." :w="720" :h="720" />
 
-The node joins the project's palette. Its code imports the function and returns its call, with the widgets and inputs as chips:
+The node joins the project's palette, or, on a dataflow someone else owns, your account alone, and a message says where it is. Its code imports the function and returns its call, with the widgets and inputs as chips:
 
 ```python
 from deep_umbra import season_factor
