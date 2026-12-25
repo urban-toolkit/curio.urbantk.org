@@ -142,6 +142,8 @@ The details of its `network-fixes` skill, in the [Skill Catalog](/skill-catalog/
 
 It then selects those lines on the map for everyone in the dataflow ([An agent's selection](/interactions/#an-agent-s-selection)), and says which places are no mistake, such as a path that ends at a wall. A check changes no line. When the lines are coarse or run close together, name another distance, from 0.5 to 10 m: **Check it again with 5 meters**. [Checking a network of lines](https://github.com/urban-toolkit/curio/blob/main/docs/USAGE.md#checking-a-network-of-lines) says what the lines need, such as a column that gives each its own id.
 
+A bridge over a street is no mistake. The check tells lines on different levels apart by the columns `bridge` and `tunnel`, and by OpenStreetMap's `layer` and `level`: such lines count as neither crossing nor drawn twice, and the reply says how many places that sets aside.
+
 ## Fix a network of lines
 
 Ask the Network Fixer to fix what it found, such as **Fix them, but leave the paths that end at a wall**. Its fixes are edits in the list of the [Map Editor](/scenarios/#edit-features-on-a-map) that feeds the map, so everyone in the dataflow sees them there at once, and **Commit edits** runs the nodes below with them:
@@ -151,6 +153,8 @@ Ask the Network Fixer to fix what it found, such as **Fix them, but leave the pa
 - **A line that others end on** gets a corner where each of them ends.
 - **A line drawn twice** loses one copy, and the lines that ended on it end on the other.
 - **A part cut off from the rest** is joined to it, over at most five times the check's distance and never more than 25 m, or removed when the part is the mistake.
+
+One request mends every place of the kinds you ask for, with those that come up as the lines change, in up to 250 fixes. When places are left to mend, the reply says how many and asks whether to go on. A place it cannot mend stays as it is, and the reply names its lines and says why. Say of a part cut off from the rest whether to join it or to remove it.
 
 The card in its reply, such as **7 fixes in Sidewalk network, fixed**, has a row for each fix with an **Undo** of its own, then the lines it left as they are, with why. **Undo all** takes back every fix that is left. A fix that a later one builds on stays, and its row says what to undo first. In all, it removes at most a tenth of the network's length, or 3 lines when those are more: remove others yourself, in the Map Editor.
 
