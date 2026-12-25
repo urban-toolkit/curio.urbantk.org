@@ -106,7 +106,7 @@ A plot draws a table's rows as its `mark` says, such as bars, a scatter or lines
 
 ## Simple View
 
-A **Simple View** node needs no specification. It shows a DataFrame or GeoDataFrame as a table, or as one card per row when a column holds pictures, either links to images or images stored in the data; with several such columns, **Image column** picks which one to show. Anything else, such as a number, a list or JSON, appears as text with a **Copy text** button. Several inputs, or an input that holds several tables, show as tabs, as in a [Data Pool](/dataflows/#kinds-of-nodes).
+A **Simple View** node needs no specification. It shows a DataFrame or GeoDataFrame as a table, or as one card per row when a column holds pictures, either links to images or images stored in the data; with several such columns, **Image column** picks which one to show. In a table, a long text wraps, and hovering a cell that ends in `…` shows the rest. Anything else, such as a number, a list or JSON, appears as text with a **Copy text** button. Several inputs, or an input that holds several tables, show as tabs, as in a [Data Pool](/dataflows/#kinds-of-nodes).
 
 <GuideFigure src="/media/visualization/simple-view.webp" alt="A Simple View node showing one card per row" caption="A Simple View node shows one card per row, each picture beside the values of its row." :w="1280" :h="768" />
 

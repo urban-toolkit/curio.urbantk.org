@@ -69,7 +69,7 @@ When they run, the shared context nodes that feed a scenario, its own last nodes
 The **Map Editor** node edits a map's layers on the map: two towers taken out of a city's buildings, every building over 100 m lowered, a road reshaped or a park drawn, say. In a scenario, it is one of the scenario-specific nodes: its edits are what that scenario changes.
 
 1. Connect the nodes that load your layers to **Map Editor**, and Map Editor to an [Autark map](/visualization/#autark-maps).
-2. Link the two with an [interaction edge](/interactions/), from the dot on top of Map Editor to the dot on top of the map. A feature picked on the map is then picked in Map Editor, and the features Map Editor picks light up on the map. On an Autark node of several views, link Map Editor to the dot of the map it edits.
+2. Link the two with an [interaction edge](/interactions/), from the dot on top of Map Editor to the dot on top of the map. A feature picked on the map is then picked in Map Editor, and the features Map Editor picks light up on the map. What you selected in another view linked to the map, such as a plot, stays lit while you edit, on every layer but the one you pick on. On an Autark node of several views, link Map Editor to the dot of the map it edits.
 
 <GuideFigure src="/media/scenarios/map-edits-pick.webp" alt="An Autark buildings map in which both parts of the picked building are lit in blue, under the tip Click an area to pick it, and shift-click to add one" caption="A buildings map linked to Map Editor: the building picked with a click lights up, both of its parts, in the map's own highlight." :w="515" :h="343" />
 
