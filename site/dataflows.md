@@ -56,7 +56,7 @@ Press **Run this node**, the play button at the left of a node's header, or sele
 
 The **Run all nodes** button, at the bottom of the left column, runs the whole dataflow in order and turns into a stop button while it runs. When a node fails, the nodes after it do not run, and each says that the node feeding it failed; the rest of the dataflow still runs.
 
-A saved dataflow opens with each node's last result, whoever ran it, and the charts and maps drawn from those results; nothing runs. A node that changed since it ran shows that result without the check mark beside its title. **Run all nodes** uses a code node's last result again while nothing that made it has changed. **Run this node** always runs the node: use it when the code reads what can change by itself, such as a web API.
+A saved dataflow opens with each node's last result, whoever ran it, and the charts and maps drawn from those results; nothing runs. A node that changed since it ran shows that result without the check mark beside its title. **Run all nodes** and **Run this node** use a code node's last result again while nothing that made it has changed. When the code reads what can change by itself, such as a web API, hold Shift as you click **Run this node**: the code runs again.
 
 <LoopVideo src="/media/dataflows/build.mp4" poster="/media/dataflows/build.webp" label="A dataset dragged onto the canvas becomes a Data Loading node, which is connected to a Data Transformation node, run with the play button and saved." :w="1280" :h="768" />
 
