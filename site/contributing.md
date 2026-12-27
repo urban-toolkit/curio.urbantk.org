@@ -6,6 +6,7 @@ order: 30
 deeper:
   - { doc: docs/CONTRIBUTING.md, label: "Contributing to Curio" }
   - { doc: docs/CONTRIBUTING.md, anchor: running-tests, label: "Running tests" }
+  - { doc: docs/PORTING.md, label: "Porting a paper to Curio" }
   - { doc: docs/ARCHITECTURE.md, label: "System architecture" }
   - { doc: docs/ONBOARDING.md, label: "Onboarding for students" }
 ---
@@ -51,6 +52,10 @@ A suite also runs on its own: `backend`, `sandbox`, `jest` or `e2e`. The end-to-
 - `curio.py`: the launcher.
 
 The architecture document describes the three servers, how nodes are declared and rendered, how data moves between nodes, and how a node run is executed. The onboarding document, written for students, lists the tools to install, a first-week task list, and answers to common setup errors.
+
+## Bring a paper to Curio
+
+To run a published method, model or system in Curio, follow the porting guide. It starts with one page, agreed on in an issue before any code, that maps each computing step and each view of the original to a Curio node. It ends with a use case that ships with Curio. Tile2Net, a model that draws a sidewalk network from aerial photos, runs through it as the example.
 
 ## Open a pull request
 
