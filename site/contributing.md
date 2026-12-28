@@ -55,7 +55,7 @@ The architecture document describes the three servers, how nodes are declared an
 
 ## Bring a paper to Curio
 
-To run a published method, model or system in Curio, follow the porting guide. It starts with one page, agreed on in an issue before any code, that maps each computing step and each view of the original to a Curio node. It ends with a use case that ships with Curio. Tile2Net, a model that draws a sidewalk network from aerial photos, runs through it as the example.
+To run a published method, model or system in Curio, follow the porting guide. It starts with one page, agreed on in an issue before any code, that maps each computing step and each view of the original to a Curio node. It ends with a use case that ships with Curio. Tile2Net, a model that draws a sidewalk network from aerial photos, runs through it as the example. [Example 52](https://github.com/urban-toolkit/curio/blob/main/docs/examples/52-downtown-brooklyn-lots.md) is a port that followed it: Urban Chronicles, a system for looking at how land use changes, became a dataflow and a package that takes the lots of any city.
 
 ## Open a pull request
 

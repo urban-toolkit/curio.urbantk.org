@@ -8,6 +8,8 @@ app: /catalog/nodes
 deeper:
   - { doc: docs/NODE-CATALOG.md, label: "Node Catalog reference" }
   - { doc: docs/AUTHORING-NODES.md, anchor: from-the-canvas, label: "Saving a canvas node as a package" }
+  - { doc: packages/curio.parcel-history@1/README.md, label: "The Parcel History package" }
+  - { doc: docs/examples/52-downtown-brooklyn-lots.md, label: "Example 52: which lots split or merged, and what was built on them" }
 ---
 
 # Nodes and packages
@@ -25,6 +27,12 @@ A package can also be code alone, with no node, such as Segmentation, whose func
 **Node Catalog**, in the top bar of the Projects page, lists the same packages for your whole account. There, **Add to all projects** adds a package to every project you have and to new ones. To take it out again, use **Remove from project** in each project's drawer.
 
 <LoopVideo src="/media/node-catalog/nodecatalog.mp4" poster="/media/node-catalog/nodecatalog.webp" label="A package is found in the Node Catalog drawer, its dependencies are listed before it is added, and its nodes appear in the Tools panel." :w="1280" :h="768" />
+
+## Follow a city's lots over the years
+
+**Parcel History** is a package for a city's lots, the pieces of land in its property records. A city lists its lots as they are each year, and does not say what a lot was before. The package's node, **Link Lots Across Years**, works that out from the lots' shapes: which ones split, which merged, and which only took a new number. It takes a table from any city, with a row for each lot and year and the lot's shape in that year, and its widgets name the table's columns.
+
+[Example 52](https://github.com/urban-toolkit/curio/blob/main/docs/examples/52-downtown-brooklyn-lots.md), "Downtown Brooklyn: lots that split, merged and changed use" on the [projects page](/projects-and-files/#the-projects-page), follows two neighborhoods of New York from 2011 to 2025. Its **Lot map** colors each lot by what became of it, and by the floor area of homes it gained or lost. To follow the lots of one block, click its row in **Block history**, then run **Lineages**. The example's page says how to put in the lots of another city.
 
 ## Versions and your own packages
 
