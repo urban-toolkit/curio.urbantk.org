@@ -10,6 +10,8 @@ deeper:
   - { doc: docs/AUTHORING-NODES.md, anchor: from-the-canvas, label: "Saving a canvas node as a package" }
   - { doc: packages/curio.parcel-history@1/README.md, label: "The Parcel History package" }
   - { doc: docs/examples/52-downtown-brooklyn-lots.md, label: "Example 52: which lots split or merged, and what was built on them" }
+  - { doc: packages/curio.activity-pulses@1/README.md, label: "The Activity Pulses package" }
+  - { doc: docs/examples/48-urban-pulse-city-rhythms.md, label: "Example 48: which place in San Francisco keeps the rhythm of Rockefeller Center" }
 ---
 
 # Nodes and packages
@@ -33,6 +35,12 @@ A package can also be code alone, with no node, such as Segmentation, whose func
 **Parcel History** is a package for a city's lots, the pieces of land in its property records. A city lists its lots as they are each year, and does not say what a lot was before. The package's node, **Link Lots Across Years**, works that out from the lots' shapes: which ones split, which merged, and which only took a new number. It takes a table from any city, with a row for each lot and year and the lot's shape in that year, and its widgets name the table's columns.
 
 [Example 52](https://github.com/urban-toolkit/curio/blob/main/docs/examples/52-downtown-brooklyn-lots.md), "Downtown Brooklyn: lots that split, merged and changed use" on the [projects page](/projects-and-files/#the-projects-page), follows two neighborhoods of New York from 2011 to 2025. Its **Lot map** colors each lot by what became of it, and by the floor area of homes it gained or lost. To follow the lots of one block, click its row in **Block history**, then run **Lineages**. The example's page says how to put in the lots of another city.
+
+## Find places that keep the same rhythm
+
+**Activity Pulses** is a package for anything that happens at a place and a time, such as photos, trips or calls. It finds the places that stand out from what lies around them, and the hours, weekdays and months when each does. Two places that stand out at the same times keep the same rhythm, even in two cities. **Activity Grids** counts the events around each cell of a grid, **Find Pulses** finds the places, and **Similar Pulses** finds those that keep the rhythm of the place you ask about. The events can be of any city: only the node that loads them knows which.
+
+[Example 48](https://github.com/urban-toolkit/curio/blob/main/docs/examples/48-urban-pulse-city-rhythms.md), "Urban Pulse: places with the same rhythm in two cities" on the [projects page](/projects-and-files/#the-projects-page), asks which place in San Francisco keeps the rhythm of Rockefeller Center, from 903,477 photos. Alcatraz comes first. To ask about another place, pick it from the menu of New York's **Known places**, on the example's [dashboard](/dashboards/) too, or draw a region around it on the map. The example's page says how to put in another city.
 
 ## Versions and your own packages
 
