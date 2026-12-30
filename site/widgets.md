@@ -34,6 +34,16 @@ When the node runs, each chip is replaced by its value, written in the code's la
 
 Values are saved with the dataflow. Changing one marks the node as needing a new run, so **Run this node** and **Run all nodes** run it again. With **View > Run stale nodes automatically** on, the change runs the node and the nodes below it by itself, half a second after the last change, so a slider drag runs them once. A chip whose name the node has no widget for stops the run with a message naming it.
 
+## Fill a menu from the data
+
+A choice on a Python node can list what another node hands on, such as the blocks of a neighborhood, so the menu follows the data.
+
+1. Have a node return the list, each choice a text, and run it.
+2. Connect it to the Python node. When you add the choice there, set its **Choices** to **From input_0**.
+3. Place the choice in the node's code and pick from the menu.
+
+When the data changes and your pick is no longer in the list, the menu asks for another, on a [dashboard](/dashboards/) too, and the node stops until you pick one.
+
 ## Share a value across nodes
 
 To give several nodes one value, such as a season or a region, put its widget on one Python node whose code returns it, `return [!! season !!]`, and connect that node to each node that reads it. Each of them reads the value on that input, such as `input_1`. A Data Loading node takes inputs too, so several loaders can read one region.

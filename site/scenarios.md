@@ -30,7 +30,7 @@ Every scenario belongs to one **scenario set**: the scenarios that answer one qu
 
 A node belongs to one scenario at most.
 
-<GuideFigure src="/media/scenarios/shadow-study.webp" alt="Example 06 on the canvas with three scenario frames" caption="Example 06 on the canvas: a shared loader and Data Pool feed three scenarios, each in its own color inside a frame. The Vega-Lite package's Bars charts the mean sunlight of their roads, and a Python node takes the sunlight each road loses, which an Autark map draws." :w="670" :h="520" />
+<GuideFigure src="/media/scenarios/shadow-study.webp" alt="Example 06 on the canvas with three scenario frames" caption="Example 06 on the canvas: a shared loader, its Data Pool and one Sun Steps node feed three scenarios, each in its own color inside a frame. The Vega-Lite package's Bars charts the mean sunlight of their roads, and a Python node takes the sunlight each road loses, which an Autark map draws." :w="562" :h="512" />
 
 ## Make a scenario
 
@@ -176,7 +176,7 @@ To draw a difference on a map, connect the node to an Autark node after it. Its 
 
 ## In the examples
 
-Example 06, "Back Bay road sunlight when buildings change", has three scenarios in one set, over one loader and its Data Pool, their shared context: Baseline, Twice as tall (its `height_factor` widget set to 2), and Two towers removed (a Map Editor node takes out two towers, on a buildings map it feeds). Each ends in a Roads node that takes its roads with their sunlight. The set's shared outcomes compare them: the Vega-Lite package's **Bars** charts each scenario's mean road sunlight from the three Roads nodes, and a Python node takes the sunlight each road loses in Twice as tall, which an Autark map draws in red, yellow and blue from -360 to 360 minutes. The [SCOUT examples](/scout/) compare scenarios of shadows, park shade, flooding and routes.
+Example 06, "Back Bay road sunlight when buildings change", has three scenarios in one set, over one loader, its Data Pool and one **Sun Steps** node, their shared context: Baseline, Twice as tall (its `height_factor` widget set to 2), and Two towers removed (a Map Editor node takes out two towers, on a buildings map it feeds). In each, a **Measure Shade** node of the [Shade package](/node-catalog/#measure-sun-and-shade) gives every road its minutes of sunlight. The set's shared outcomes compare them: the Vega-Lite package's **Bars** charts each scenario's mean road sunlight from the three Measure Shade nodes, and a Python node takes the sunlight each road loses in Twice as tall, which an Autark map draws in red, yellow and blue from -360 to 360 minutes. The [SCOUT examples](/scout/) compare scenarios of shadows, park shade, flooding and routes.
 
 "Nine ways to chart scenario comparisons", under **Tests** on the projects page, charts the scenarios of nine example tables from the Data Catalog, each a different way. For each table, a Python Computation node per scenario keeps that scenario's rows, and a chart of the [Vega-Lite package](/scout/#charts-that-compare-scenarios) takes each scenario's node on an input of its own, with its columns set in its **Widgets** tab: **Lines with a band**, **Curves by group**, **Bars with error bars**, **Ensemble strips**, **Grouped bars**, **Stacked bars with totals**, **Donuts**, **Weighted matrix** and **Table**.
 
