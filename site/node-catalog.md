@@ -15,6 +15,8 @@ deeper:
   - { doc: packages/curio.shade@1/README.md, label: "The Shade package" }
   - { doc: docs/examples/54-lunchtime-sun.md, label: "Example 54: where it is sunny at lunchtime in and around a park" }
   - { doc: docs/examples/47-central-park-tower-shadows.md, label: "Example 47: how much sun seven towers take from Central Park" }
+  - { doc: packages/curio.ensembles@1/README.md, label: "The Ensembles package" }
+  - { doc: docs/examples/49-x-weather-heavy-rain.md, label: "Example 49: how likely a night of heavy rain was, by each scheme of a weather model" }
 ---
 
 # Nodes and packages
@@ -52,6 +54,12 @@ A package can also be code alone, with no node, such as Segmentation, whose func
 [Example 54](https://github.com/urban-toolkit/curio/blob/main/docs/examples/54-lunchtime-sun.md), "Lunchtime sun: a park, its streets, benches and buildings" on the [projects page](/projects-and-files/#the-projects-page), measures five kinds of place around City Hall Park in New York, and its notes say what to connect for each. To ask about another day, set **Days** on **Day and hours** and click **Run all nodes**. On the example's [dashboard](/dashboards/), setting it is enough. Example 06 compares a neighborhood's sunlight in three [scenarios](/scenarios/#in-the-examples).
 
 [Example 47](https://github.com/urban-toolkit/curio/blob/main/docs/examples/47-central-park-tower-shadows.md), "Central Park: the shade of the seven towers", asks how much sun seven towers take from the park, and whether shorter ones with the same floor area would take less. It measures the same ground without the towers, as built, and half as tall. Its maps show where the shade falls and which buildings cast it, and its charts say in which months. On its dashboard, set other days in **Days and hours**, or pick which two of the three to compare in **Change in shade**. The example's page says how to put in another city.
+
+## Compare the runs of a model
+
+**Ensembles** is a package for a model that was run many times, each time set up another way, such as a weather model with other rules for its clouds. **Ensemble Map** gives each cell of a map a number over a group of the runs at one time: their mean, a quantile, their maximum, or the share of them that reach a limit. **Ensemble Over Time** does so for a region at every time, by run, by group and by interval, for the charts. The runs can be of any place, any variable and any number: both nodes read all of that from the data.
+
+[Example 49](https://github.com/urban-toolkit/curio/blob/main/docs/examples/49-x-weather-heavy-rain.md), "x-weather: heavy rain in 160 weather runs" on the [projects page](/projects-and-files/#the-projects-page), asks how likely the heavy rain of the night of 11 January 2011 was in the mountains of Rio de Janeiro, by each scheme of a weather model. With the Kessler scheme, 17 of 40 runs have 10 mm of rain in 3 hours somewhere in the region. With two of the other three schemes, none has. Two maps show two schemes side by side, and a third map their difference. To ask about another scheme, time, limit or variable, pick it from the menus, which list what the runs hold, on the example's [dashboard](/dashboards/) too. The example's page says how to put in other runs.
 
 ## Versions and your own packages
 
