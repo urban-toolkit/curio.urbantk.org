@@ -11,6 +11,8 @@ deeper:
   - { doc: docs/ARCHITECTURE.md, anchor: data-between-nodes, label: "How charts and maps read their input" }
   - { doc: docs/examples/11-autark-pbf-loading.md, label: "Example: an Autark map from an OpenStreetMap extract" }
   - { doc: docs/examples/38-autark-solstice-sun-two-cities.md, label: "Example: four linked views in one Autark node" }
+  - { doc: docs/USAGE.md, anchor: view-impact, label: "The impact pass" }
+  - { doc: docs/examples/46-manhattan-new-towers.md, label: "Example 46: what a new tower takes from a view and from the sky" }
   - { doc: docs/examples/16-simple-view-tables-and-images.md, label: "Example: Simple View tables and images" }
   - { doc: docs/README.md, anchor: examples, label: "Example gallery" }
 ---
@@ -84,6 +86,12 @@ A heatmap, a join, an update or a drop also reads a table of the node's input by
 Each feature of an OpenStreetMap layer has its OpenStreetMap id in `osm_id`, and a building's parts share its `building_id`. Tags that hold numbers, such as `height`, `building:levels`, `maxspeed` and `lanes`, are numbers: lengths in meters, speeds in km/h and counts as plain numbers. A value written with a unit, such as `282 ft` or `30 mph`, is converted, and any other value, such as `none` or `4 floors`, is left empty, as in a [Discovery Catalog](/discovery/#use-a-download-in-a-dataflow) download. A building part with no height stands 6 m tall above its base wherever the node uses a height: the map draws it so and a compute pass reads it so, while a plot shows the heights its table holds. `"buildingsZeroHeight": true`, on a buildings layer, draws such parts at random heights of 3 to 7 floors instead, and passes read no height for them.
 
 Each entry of `compute` is a pass, run in order. A GPGPU pass runs a function written in WGSL on the GPU, once for every feature of a table. A render pass draws the tables its `layers` name, also on the GPU, from each feature of its `viewpoints` table, and counts what the frames show, such as the share of sky a street sees between the buildings. On the CPU, a windows pass places the windows of a buildings table, and a clusters pass numbers the groups of rows whose shapes touch. A pass writes into its table, or into a new one named by `outputTableName`, which later passes, maps and plots read by that name. With `"writeBack": true`, a pass also keeps the table it writes in the node's database, where a source with `"after": "compute"`, run once every pass has run, reads it: a join, a heatmap or a SQL query of a pass's result.
+
+### What a new building takes from a view
+
+An impact pass draws two cities from the same places, such as today's and the one with a new tower, and measures what changes between them. Each of its `layers` names a table of the first city, and in `afterRef` the table that takes its place in the second. Counting classes, it makes a row for each place, with its share of sky before, after and the change between them. Counting objects, it makes a row for each building, with how much of it is seen. A map colors what loses and what gains. The places can be windows too, as in [example 44](/node-catalog/#ask-what-can-be-seen-from-where).
+
+[Example 46](https://github.com/urban-toolkit/curio/blob/main/docs/examples/46-manhattan-new-towers.md), "Manhattan: where to build, and what a tower would take" on the [projects page](/projects-and-files/#the-projects-page), stands two towers with the same floor area on one lot, in two [scenarios](/scenarios/). It says which takes more from the views of One World Trade Center, and which from the sky over the streets. **Stack Blocks**, the node of the Building Proposals [package](/node-catalog/), stands the blocks you shape on an outline from the map. The example first ranks the city's neighborhoods, by weights you set. On its [dashboard](/dashboards/), change the weights, pick another landmark or shape the towers anew.
 
 ### Camera, terrain and style
 
