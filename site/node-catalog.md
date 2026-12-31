@@ -14,6 +14,7 @@ deeper:
   - { doc: docs/examples/48-urban-pulse-city-rhythms.md, label: "Example 48: which place in San Francisco keeps the rhythm of Rockefeller Center" }
   - { doc: packages/curio.shade@1/README.md, label: "The Shade package" }
   - { doc: docs/examples/54-lunchtime-sun.md, label: "Example 54: where it is sunny at lunchtime in and around a park" }
+  - { doc: docs/examples/47-central-park-tower-shadows.md, label: "Example 47: how much sun seven towers take from Central Park" }
 ---
 
 # Nodes and packages
@@ -49,6 +50,8 @@ A package can also be code alone, with no node, such as Segmentation, whose func
 **Shade** is a package that says for how long buildings keep a place in shade. **Sun Steps** lists where the sun stands, over the days and hours you pick in its widgets. **Measure Shade** gives the minutes of shade and of sun on the open ground of a park, along streets, at points such as benches, or on the walls and roofs of buildings. **Shade Casters** says which buildings cast the shade in a park, and how much of it each casts. The city, its clock and its buildings come with the data, so for another city you change only the nodes that load them. Measure Shade and Shade Casters work on your computer's graphics card, so they need [a browser with WebGPU](/visualization/). Trees, clouds and hills cast no shade here.
 
 [Example 54](https://github.com/urban-toolkit/curio/blob/main/docs/examples/54-lunchtime-sun.md), "Lunchtime sun: a park, its streets, benches and buildings" on the [projects page](/projects-and-files/#the-projects-page), measures five kinds of place around City Hall Park in New York, and its notes say what to connect for each. To ask about another day, set **Days** on **Day and hours** and click **Run all nodes**. On the example's [dashboard](/dashboards/), setting it is enough. Example 06 compares a neighborhood's sunlight in three [scenarios](/scenarios/#in-the-examples).
+
+[Example 47](https://github.com/urban-toolkit/curio/blob/main/docs/examples/47-central-park-tower-shadows.md), "Central Park: the shade of the seven towers", asks how much sun seven towers take from the park, and whether shorter ones with the same floor area would take less. It measures the same ground without the towers, as built, and half as tall. Its maps show where the shade falls and which buildings cast it, and its charts say in which months. On its dashboard, set other days in **Days and hours**, or pick which two of the three to compare in **Change in shade**. The example's page says how to put in another city.
 
 ## Versions and your own packages
 
