@@ -7,6 +7,7 @@ card: { poster: /media/visualization/autark.webp, alt: "A brushed Autark histogr
 deeper:
   - { doc: docs/USAGE.md, anchor: vega-lite-node, label: "The Vega-Lite node" }
   - { doc: docs/USAGE.md, anchor: autark-node, label: "The Autark node" }
+  - { doc: docs/USAGE.md, anchor: a-lens, label: "A lens on a map" }
   - { doc: docs/ARCHITECTURE.md, anchor: data-between-nodes, label: "How charts and maps read their input" }
   - { doc: docs/examples/11-autark-pbf-loading.md, label: "Example: an Autark map from an OpenStreetMap extract" }
   - { doc: docs/examples/38-autark-solstice-sun-two-cities.md, label: "Example: four linked views in one Autark node" }
@@ -99,6 +100,16 @@ A map's `basemap` draws an image under its layers, and loads the part in view as
 Curio prepares a large image the first time a map draws it, which takes from seconds to a few minutes. The image is a picture only, with no legend, hover or color scheme, so draw a raster you color by its values as a layer. The **Mosaic Map** node of the Media package opens with such a map written.
 
 An aerial photo you add from the Discovery Catalog needs no preparing: the map streams it from the photo's own service, and you select its tiles with a double-click ([Add an aerial photo](/discovery/#add-an-aerial-photo)).
+
+### A lens
+
+A map can have a lens: a frame you drag over it, which shows other layers inside it than around it. So you read a second variable in its place, with no second map. Say where the lens starts, and mark the layers to show in it with `isLens`:
+
+```json
+{ "map": { "lens": { "dataRef": "input_2" }, "layerRefs": [{ "dataRef": "input_0" }, { "dataRef": "input_1", "isLens": true }] } }
+```
+
+This one starts at the table on the third input, such as a region drawn in a Map Editor node. `{ "bbox": [west, south, east, north] }` starts it at a box in degrees. Drag it by its inside to move it, and by a side or a corner to resize it. Nothing runs, and the lens stays where you left it when the node runs again. Several maps of one node can share a lens: give one map an `id` and the lens, and the others that `id` as their `lens`. A drag on any of them moves it on all, as on the three maps of [example 49](https://github.com/urban-toolkit/curio/blob/main/docs/examples/49-x-weather-heavy-rain.md), on its [dashboard](/dashboards/) too.
 
 ### Plots
 
