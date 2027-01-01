@@ -15,7 +15,7 @@ Every dataflow has a dashboard: a page of its own that shows only the nodes you 
 
 ## Pin nodes
 
-Each node has a small circle labelled **Pin to dashboard** among the buttons in its header, which show while the pointer is over the node. Click it on the charts and maps you want to show, and it turns into a red dot; click it again (**Unpin from dashboard**) to take the node off. Pinning also means the data behind those nodes is saved to your [Data Catalog](/data-catalog/) when the dataflow runs, and that saved data is what the dashboard draws.
+Point at a chart or a map you want to show, open its menu, the **...** in its header, and turn on **Pin to dashboard**. A pinned node has a pin in its header. Turn the row off again to take the node off. Pinning also means the data behind those nodes is saved to your [Data Catalog](/data-catalog/) when the dataflow runs, and that saved data is what the dashboard draws.
 
 After pinning, run the dataflow and save it. The dashboard shows the nodes that are pinned, drawn from the outputs your latest runs saved. The page holds what its charts and maps draw, up to 25 MB. A code node pinned for its controls adds only the data its menus read, so pin as many controls as viewers need.
 

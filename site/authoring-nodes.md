@@ -21,7 +21,7 @@ Every node in Curio, the built-ins included, comes from a package: a folder whos
 ## A Python node
 
 1. Drop a **Python Computation** node on the canvas and write your Python in its editor. What the connection on input circle 0 delivers arrives as `input_0`, on circle 1 as `input_1`, and so on, and whatever you `return` becomes this node's output. Run it until it does what you want.
-2. Click the cog in the node header to open **Node settings**, and set the label, the port types and the editor mode.
+2. Open **Node settings** in the node's menu, the **...** in its header, and set the label, the port types and the editor mode.
 3. Click **Save as package node…**, pick **New package…**, give the package a name and save.
 
 The node now belongs to your package, in your own store under `.curio/users/`: it stays in the palette after a restart, its imports are recorded as the package's dependencies, and Curio generates its id. To pick your own reverse-domain id, start from files in a git clone (see [Contribute](/contributing/)): `python scripts/new_package.py me.rolling-stats` writes a valid `packages/me.rolling-stats@1/` with a Python starter, to add from the Node Catalog drawer.

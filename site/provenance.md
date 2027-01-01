@@ -36,7 +36,7 @@ If you change the dataflow from there, the new versions branch off from the one 
 
 ## A node's run history
 
-The **Provenance** button among a node's tabs, in its header, lists the node's runs in the same drawer. Each time the node runs, it adds a row with the run's number, what went in and what came out, such as **In: DATAFRAME | Out: GEODATAFRAME** (or **ERROR** for a run that failed), and the time it started. In the notebook view, a cell's **Provenance** button opens the same drawer.
+**Provenance**, in a node's menu, the **...** in its header, lists the node's runs in the same drawer. Each time the node runs, it adds a row with the run's number, what went in and what came out, such as **In: DATAFRAME | Out: GEODATAFRAME** (or **ERROR** for a run that failed), and the time it started. In the notebook view, a cell's menu has it too.
 
 Click a run to open it: when it started, how long it ran, and the code or specification that ran. **Put this code back in the node** puts that code in the node's editor without running it; if someone changed the node's code meanwhile, nothing changes, and Curio says who did. The next run then branches from the run you picked, so you can try one idea, go back, and try another without losing either. Runs left behind fold under the run they branched from, as versions do.
 

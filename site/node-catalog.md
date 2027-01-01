@@ -21,7 +21,7 @@ deeper:
 
 # Nodes and packages
 
-Every node on the canvas comes from a package: a small bundle of node types, with the code and libraries they need. The built-in nodes are one package that every project has, the Node Catalog holds more, and you can save your own. A node from any package but the built-in one shows a **PACKAGE** pill in its header. Trained models and the nodes that run them come as model packages, in the [Model Catalog](/model-catalog/).
+Every node on the canvas comes from a package: a small bundle of node types, with the code and libraries they need. The built-in nodes are one package that every project has, the Node Catalog holds more, and you can save your own. The line under a node's name says which package it comes from, and **Show in Node Catalog**, in the node's menu, marks it in the palette. Trained models and the nodes that run them come as model packages, in the [Model Catalog](/model-catalog/).
 
 ## Add a package to a project
 
@@ -79,7 +79,7 @@ A package can also be code alone, with no node, such as Segmentation, whose func
 
 Every package has a version. When the catalog holds a different version of a package you use, its card shows an **Update to** note with that version and an **Update** button; on the Node Catalog page, the button is **Update all projects**.
 
-You can also save a node you built into a package of your own. Click the cog in the node's header to open **Node settings**, click **Save as package node…**, and choose **New package…** or one of your packages. Read-only packages, such as the built-in one, are never offered as a target, so their nodes go into a new package or one of yours. On a dataflow someone else owns, the package goes into your account alone, and the node stays as it is ([Collaboration](/collaboration/)). [Build a package](/packages/) covers versions and forks.
+You can also save a node you built into a package of your own. Open **Node settings** in the node's menu, the **...** in its header, click **Save as package node…**, and choose **New package…** or one of your packages. Read-only packages, such as the built-in one, are never offered as a target, so their nodes go into a new package or one of yours. On a dataflow someone else owns, the package goes into your account alone, and the node stays as it is ([Collaboration](/collaboration/)). [Build a package](/packages/) covers versions and forks.
 
 To share a package, click the download icon on its row in the **Node Catalog** dropdown to export it as a `.curio.zip` file. **Import package**, at the bottom of the drawer, installs one. [Authoring nodes](/authoring-nodes/) covers building packages.
 

@@ -160,7 +160,7 @@ The card in its reply, such as **7 fixes in Sidewalk network, fixed**, has a row
 
 A map with no Map Editor above it needs one first, between it and the node that loads the lines, and a card in the chat then says so.
 
-Ask it to save the network, such as **Save the fixed network**, and it turns on the Map Editor's [save toggle](/data-catalog/#save-node-outputs-as-datasets). From the node's next run on, the network is in the Data Catalog, ready to add to any dataflow, and the card says whose catalog and by what name. [Fixing a network of lines](https://github.com/urban-toolkit/curio/blob/main/docs/USAGE.md#fixing-a-network-of-lines) says how to get it as a GeoJSON file.
+Ask it to save the network, such as **Save the fixed network**, and it turns on the Map Editor's [**Save output**](/data-catalog/#save-node-outputs-as-datasets). From the node's next run on, the network is in the Data Catalog, ready to add to any dataflow, and the card says whose catalog and by what name. [Fixing a network of lines](https://github.com/urban-toolkit/curio/blob/main/docs/USAGE.md#fixing-a-network-of-lines) says how to get it as a GeoJSON file.
 
 ## Evaluate what the dataflow made
 

@@ -30,7 +30,7 @@ Click **Add to project** on a dataset and confirm, and it appears in the Tools p
 
 Drag a dataset from the Tools panel onto empty canvas, and Curio creates a Data Loading node whose **Data** box holds it. Its code, on the **Code** tab, loads what the box holds the right way for its format. Drop a dataset onto a Data Loading node, and its **Data** box takes it; onto another node, and the loading code is added to that node's code instead. The code names the dataset rather than a file path, so it keeps working when you share or move the dataflow. [Functions node code calls](https://github.com/urban-toolkit/curio/blob/main/skills/node-functions/SKILL.md) lists the calls that read a dataset, with their arguments.
 
-Clicking a dataset in the dropdown highlights the nodes that use it. A node that reads a dataset shows a **DATASET** pill in its title bar; click the pill to find the dataset in the Tools panel.
+Clicking a dataset in the dropdown highlights the nodes that use it. A node that reads a dataset shows a **DATASET** pill in its header; click the pill to mark the dataset in the Tools panel. A small badge on the icon of a node that loads data says what type of data it is, such as CSV, GeoJSON or a raster.
 
 <LoopVideo src="/media/dataflows/build.mp4" poster="/media/dataflows/build.webp" label="A dataset dragged from the Tools panel onto the canvas becomes a Data Loading node, which is then connected to a transformation node and run." :w="1280" :h="768" />
 
@@ -64,7 +64,7 @@ To see a collection of rasters, such as a year's aerial photos, connect its Data
 
 ## Save node outputs as datasets
 
-Among the buttons in a node's header, which show while the pointer is over the node, is a small database toggle, off by default. Turn it on and run the node: its output is saved to your Data Catalog as a computed dataset and appears in the drawer's **Computed** tab, ready to add to any dataflow. Under its title, **From** names the dataflow it comes from, which tells the outputs of two copies apart. Running it again replaces the saved copy, and the dataflow must be saved for its outputs to be stored.
+A node's menu, the **...** in its header, has **Save output**, off by default. Turn it on and run the node: its output is saved to your Data Catalog as a computed dataset and appears in the drawer's **Computed** tab, ready to add to any dataflow. Under its title, **From** names the dataflow it comes from, which tells the outputs of two copies apart. Running it again replaces the saved copy, and the dataflow must be saved for its outputs to be stored.
 
 Tables are saved as Parquet (a GeoDataFrame keeps its geometry and coordinate system), rasters as GeoTIFF, plain Python values as JSON, and a tuple of results as a multi-part dataset. A node whose output was saved shows an **OUTPUT** pill.
 

@@ -17,7 +17,7 @@ A widget is a value a node's code reads that you set in a form instead of in the
 
 ## Add a widget
 
-1. Open the node's **Widgets** tab (the toolbox icon in its header) and click **Add widget**.
+1. Open the node's **Widgets** tab, in its header, and click **Add widget**.
 2. Give it a name (letters, digits and underscores), a type, a label and a default. A choice, a checkbox group or a multi-select also takes its choices, and a number or a slider takes a minimum, a maximum, a step and units.
 3. Above the code or spec, click the **Widgets** category to list the tags of the node's widgets. Drag the widget's tag into the code, or click the tag to put it at the cursor. It shows as a chip; point at the chip to see the value it stands for.
 4. Set the value in the **Widgets** tab and run the node.

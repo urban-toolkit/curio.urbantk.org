@@ -56,17 +56,41 @@ Press **Run this node**, the play button at the left of a node's header, or sele
 
 The **Run all nodes** button, at the bottom of the left column, runs the whole dataflow in order and turns into a stop button while it runs. When a node fails, the nodes after it do not run, and each says that the node feeding it failed; the rest of the dataflow still runs.
 
-A saved dataflow opens with each node's last result, whoever ran it, and the charts and maps drawn from those results; nothing runs. A node that changed since it ran shows that result without the check mark beside its title. **Run all nodes** and **Run this node** use a code node's last result again while nothing that made it has changed. When the code reads what can change by itself, such as a web API, hold Shift as you click **Run this node**: the code runs again.
+A saved dataflow opens with each node's last result, whoever ran it, and the charts and maps drawn from those results; nothing runs. A node that changed since it ran shows that result without the check mark on its icon. **Run all nodes** and **Run this node** use a code node's last result again while nothing that made it has changed. When the code reads what can change by itself, such as a web API, hold Shift as you click **Run this node**: the code runs again.
 
 <LoopVideo src="/media/dataflows/build.mp4" poster="/media/dataflows/build.webp" label="A dataset dragged onto the canvas becomes a Data Loading node, which is connected to a Data Transformation node, run with the play button and saved." :w="1280" :h="768" />
 
 ## Inside a node
 
-A node's header shows **Run this node**, the node's title and kind, and its run status. Its other buttons show while the pointer is over the node or the node is selected. The first of them switch its tabs: **Code**, **Widgets**, **Grammar** and **Output**, as the node has them. **Provenance**, between Grammar and Output, opens the node's [past runs](/provenance/) in a drawer. Code and specs sit in a gray box, and a code node prints its output below its code. In **Widgets**, you add the node's controls, such as a slider or a date (see [Widgets and selections](/widgets/)). The switch after the tabs saves the node's table output to your Data Catalog.
+A node's header starts with **Run this node** and the node's icon. Beside them are its name and, under it, what the node is, whatever you call it: its kind and the package it comes from, such as "Donuts · Vega-Lite". Point at that line to read what the node does. At the right, a word says how its last run went: **Done**, **Running**, **Error**, or **Stale** when something its result was made from has changed since.
 
-The title starts as the node's kind, such as Python Computation, and it is what the node is called everywhere: in scenario boxes, input chips, its computed dataset and the saved dataflow. Click the title to rename the node; the gear beside it opens **Node settings**, for [making a reusable node](/authoring-nodes/). After the switch come a button that explains the node, **Pin to dashboard** for the dataflow's [dashboard](/dashboards/), **Minimize**, which folds the node into a chip with its icon and title that opens again with a click, and, at the right end, **Delete node**. The title wraps onto the chip's lines, and a hover shows a long title whole. Drag the chip's bottom-right corner to resize the chip alone: a larger chip shows more of the title, and the node opens back at its own size. **View > Minimize Nodes** folds them all, and **View > Expand Nodes** opens them again. Drag a node's bottom-right corner to resize it, and double-click a node where you would drag it, such as its header, to zoom the view onto it. For someone who watches the dataflow, nodes keep their names and sizes and have no **Delete node**.
+While the pointer is over a node, or the node is selected, its buttons take that word's place: a pencil that renames the node, its tabs (**Code**, **Widgets**, **Grammar** and **Output**, as the node has them), **Minimize**, the node's menu (**...**) and, in red, **Delete node**. A click anywhere else on the header selects the node. Code and specs sit in a gray box, and a code node prints its output below its code. In **Widgets**, you add the node's controls, such as a slider or a date (see [Widgets and selections](/widgets/)).
+
+The node's menu opens from **...** or with a right-click on the header:
+
+- **Run this node**, **Rename**, **Node settings**, for [making a reusable node](/authoring-nodes/), and **About**, which describes the node.
+- **Show in Node Catalog** marks the node in the palette it comes from. It reads **Show in Model Catalog** for a model's node, and **Show in Built-in nodes** for one of Curio's own.
+- **Provenance** opens the node's [past runs](/provenance/) in a drawer.
+- **Save output** keeps what the node returns in your [Data Catalog](/data-catalog/#save-node-outputs-as-datasets) each time it runs.
+- **Pin to dashboard** puts the node on the dataflow's [dashboard](/dashboards/).
+- **Minimize** folds the node, and **Delete node** removes it. After a delete, a message offers **Undo**, which brings the node back with its connections and its result.
+
+On a narrow node, the menu also has the buttons its header has no room for.
+
+The name starts as the node's kind, such as Python Computation, and it is what the node is called everywhere: in scenario boxes, input chips, its computed dataset and the saved dataflow. A minimized node is a chip with its icon and its name, which opens again with a click. The name wraps onto the chip's lines, and a hover shows a long one whole. Drag the chip's bottom-right corner to resize the chip alone: a larger chip shows more of the name, and the node opens back at its own size. **View > Minimize Nodes** folds them all, and **View > Expand Nodes** opens them again. Drag a node's bottom-right corner to resize it, and double-click a node where you would drag it, such as its header, to zoom the view onto it. For someone who watches the dataflow, nodes keep their names and sizes and have no **Delete node**.
 
 Above the code or spec, one row lists every chip the node can use, and above code the functions it can call, in categories that start closed: **Inputs**, **Functions**, **Scenarios**, **Widgets** and **Selections**. Click a category to list its chips, then drag a chip's tag into the code or spec, or click the tag to put the chip at the cursor. A click on a function writes its call at the cursor, with its import line when the code lacks it (see [The chips above the spec](/scenarios/#the-chips-above-the-spec)).
+
+## Zoom out
+
+Zoom out past 50%, and each node becomes a summary. Its text and its icon keep one size on the screen, so you can read a large dataflow as a whole. The farther out you go, the less a node shows: its icon and its name stay last.
+
+- **Most nodes** show their icon, their name and kind, their first settings, what they give and how their last run went, with one large **Run this node**.
+- **A node that loads data** shows the type of its data, the dataset and where it is from.
+- **Charts, maps, tables and images** stay in sight with their name above them, and you can still brush, pick and pan in them.
+- **A note** shows its heading and its first lines, and **a minimized node** its icon.
+
+The icon says how the last run went at every zoom: a check, a clock for a stale result, a cross for an error. Click a summary, or the name above a chart, to select the node. Drag it to move the node, double-click it to zoom onto the node, and right-click it for the node's menu.
 
 ## Notes
 
@@ -82,7 +106,7 @@ The text is simple markdown: `#` headings, `-` lists, `**bold**`, `*italics*`, `
 
 The **Canvas | Notebook** switch, at the right of the top bar beside **Monitor**, shows the same dataflow as a column of cells across the page, like a Jupyter notebook, and the page scrolls. Each cell is followed by the cells it feeds, the most recently connected first, before the next cell that reads from nothing: the order **File > Export as notebook** writes.
 
-A cell grows with its code and its output, and has the header and buttons of a node on the canvas, without **Delete node** or **Minimize**. A code cell shows its output below its code; a Vega-Lite or Autark cell shows its spec above its chart or map. Connections run in the bar to the right of the cells, where each cell has its inputs as dots at the top, its interaction dot halfway down, with each view's dot of an Autark node of several views under it, and its output at the bottom. Hover over a dot to see what feeds it; selecting a cell outlines it and darkens its connections.
+A cell grows with its code and its output, and has a node's header, tabs and menu, without **Delete node** or **Minimize**. A code cell shows its output below its code; a Vega-Lite or Autark cell shows its spec above its chart or map. Connections run in the bar to the right of the cells, where each cell has its inputs as dots at the top, its interaction dot halfway down, with each view's dot of an Autark node of several views under it, and its output at the bottom. Hover over a dot to see what feeds it; selecting a cell outlines it and darkens its connections.
 
 Nodes and connections are added and removed on the canvas: the notebook view has no column of nodes on its left, its dots do not connect, and Delete removes neither a cell nor a connection there. In it, you edit and run a cell's code; **Run all** sits at the top right of the page. The view changes nothing in the dataflow, so **Canvas** shows it as it was laid out. The address carries the view (`?view=notebook`), so a reload, or the address copied from the browser, opens the notebook view again.
 
