@@ -85,7 +85,7 @@ Above the code or spec, one row lists every chip the node can use, and above cod
 
 Zoom out past 50%, and each node becomes a summary. Its text and its icon keep one size on the screen, so you can read a large dataflow as a whole. The farther out you go, the less a node shows: its icon and its name stay last.
 
-- **Most nodes** show their icon, their name and kind, their first settings, what they give and how their last run went, with one large **Run this node**.
+- **Most nodes** show their icon, their name and kind, what they do, or their first settings and what they give, and how their last run went, with one large **Run this node**.
 - **A node that loads data** shows the type of its data, the dataset and where it is from.
 - **Charts, maps, tables and images** stay in sight with their name above them, and you can still brush, pick and pan in them.
 - **A note** shows its heading and its first lines, and **a minimized node** its icon.

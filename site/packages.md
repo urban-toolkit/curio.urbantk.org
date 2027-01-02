@@ -46,6 +46,14 @@ A template whose nodes draw a view, a chart, a map or a plot, declares `view` in
 
 A template's `iconRef` names its icon, in the palette and on its nodes: any icon of Font Awesome's free solid or brands set, by the name [fontawesome.com](https://fontawesome.com/icons) gives it, such as `fa-solid:tree` or `fa-brands:github`. Give each node of a package one of its own, since people rename nodes. A name Font Awesome does not have shows a cube. A template that loads data can also name an icon for each type of it in `dataIconRefs`, such as `{"csv": "fa-solid:file-csv"}`, which its nodes show as a small badge.
 
+A template's `summary` says in one short text what its nodes do. [Zoomed out](/dataflows/#zoom-out), a node shows it under its name, in the place of its first settings:
+
+```json
+"summary": "Trips that start or end in each place"
+```
+
+It holds up to 80 characters. About 45 fit on two lines, which most nodes have room for from 30% zoom on.
+
 The [projects page](/projects-and-files/#the-projects-page) files each dataflow under tags and data types. Curio finds most of them in the dataflow itself, such as Pandas for code that imports it. For what your nodes bring that their code does not show, declare `dataflowCategories`, at the top of the manifest for every node of the package, or in a template for its nodes:
 
 ```json
