@@ -52,7 +52,7 @@ A template's `summary` says in one short text what its nodes do. [Zoomed out](/d
 "summary": "Trips that start or end in each place"
 ```
 
-It holds up to 80 characters. About 45 fit on two lines, which most nodes have room for from 30% zoom on.
+It holds up to 80 characters. About 45 fit on two lines, which most nodes have room for from 30% zoom on. For a node you save from the canvas, it is the **Summary** in [Node settings](/authoring-nodes/).
 
 The [projects page](/projects-and-files/#the-projects-page) files each dataflow under tags and data types. Curio finds most of them in the dataflow itself, such as Pandas for code that imports it. For what your nodes bring that their code does not show, declare `dataflowCategories`, at the top of the manifest for every node of the package, or in a template for its nodes:
 
